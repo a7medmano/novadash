@@ -6,7 +6,7 @@ NovaDash is an analytics dashboard built as an Angular portfolio project. It sho
 
 There is no backend. Every figure is computed in the browser from API responses.
 
-Live URL: https://novadash-ahmed.vercel.app/ (this is the link the portfolio uses; it was serving an older build when this README was written, so it may not match this source until it is redeployed).
+Live URL: https://novadash-ahmed.vercel.app/
 
 ## Stack
 
