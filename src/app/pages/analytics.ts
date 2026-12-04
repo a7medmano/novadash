@@ -8,7 +8,7 @@ import { ageBands, catalogByPrice, audienceByAge, pretty, top, usersByState } fr
 @Component({
   imports: [Skel, ErrorBox, LineChart, Bars, Donut, Columns],
   template: `
-  <main class="page" id="content">
+  <main class="page" id="content" tabindex="-1">
     <header class="head">
       <div>
         <span class="kicker">Analytics</span>

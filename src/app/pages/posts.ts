@@ -1,3 +1,5 @@
+import { MatFormField } from '@angular/material/form-field';
+import { MatOption, MatSelect } from '@angular/material/select';
 import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
@@ -6,9 +8,9 @@ import { ErrorBox, Icon, Pager, Skel } from '../core/ui';
 import { count, top } from '../core/stats';
 
 @Component({
-  imports: [RouterLink, Icon, Skel, ErrorBox, Pager],
+  imports: [MatFormField, MatSelect, MatOption, RouterLink, Icon, Skel, ErrorBox, Pager],
   template: `
-  <main class="page" id="content">
+  <main class="page" id="content" tabindex="-1">
     <header class="head">
       <div>
         <span class="kicker">Content</span>
@@ -22,13 +24,17 @@ import { count, top } from '../core/stats';
         <nd-icon name="search"/>
         <input type="search" placeholder="Search title or body..." [value]="term()" (input)="onTerm($any($event.target).value)" aria-label="Search posts"/>
       </label>
-      <select [value]="tag()" (change)="tag.set($any($event.target).value); page.set(1)" aria-label="Filter by tag">
-        <option value="">All tags</option>
-        @for (t of tags(); track t) { <option [value]="t">{{ t }}</option> }
-      </select>
-      <select [value]="sort()" (change)="sort.set($any($event.target).value); page.set(1)" aria-label="Sort posts">
-        <option value="id">Default order</option><option value="views">Most viewed</option><option value="likes">Most liked</option>
-      </select>
+      <mat-form-field class="nd-select" appearance="outline" subscriptSizing="dynamic">
+        <mat-select [value]="tag()" (selectionChange)="tag.set($event.value); page.set(1)" aria-label="Filter by tag" panelClass="nd-panel">
+        <mat-option value="">All tags</mat-option>
+        @for (t of tags(); track t) { <mat-option [value]="t">{{ t }}</mat-option> }
+      </mat-select>
+      </mat-form-field>
+      <mat-form-field class="nd-select" appearance="outline" subscriptSizing="dynamic">
+        <mat-select [value]="sort()" (selectionChange)="sort.set($event.value); page.set(1)" aria-label="Sort posts" panelClass="nd-panel">
+        <mat-option value="id">Default order</mat-option><mat-option value="views">Most viewed</mat-option><mat-option value="likes">Most liked</mat-option>
+      </mat-select>
+      </mat-form-field>
     </div>
 
     @if (q.state().error) { <nd-error [msg]="q.state().error!" (retry)="q.reload()"/> }

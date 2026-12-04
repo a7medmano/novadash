@@ -7,7 +7,7 @@ import { pretty } from '../core/stats';
 @Component({
   imports: [RouterLink, Icon, Skel, ErrorBox, Avatar],
   template: `
-  <main class="page" id="content">
+  <main class="page" id="content" tabindex="-1">
     <a class="back" routerLink="/products"><nd-icon name="back"/>All products</a>
     @if (q.state().error) { <nd-error msg="This product could not be loaded." (retry)="q.reload()"/> }
     @else if (q.state().loading || !q.state().data) { <div class="card"><nd-skel h="20rem"/></div> }

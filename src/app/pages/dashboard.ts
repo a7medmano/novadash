@@ -1,3 +1,4 @@
+import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
@@ -7,9 +8,9 @@ import { Bars, C, Donut, LineChart } from '../core/charts';
 import { completion, count, money, pretty, audienceByAge, catalogByPrice, revenue, top, usersByState } from '../core/stats';
 
 @Component({
-  imports: [RouterLink, Icon, Skel, ErrorBox, LineChart, Bars, Donut],
+  imports: [MatButtonToggleGroup, MatButtonToggle, RouterLink, Icon, Skel, ErrorBox, LineChart, Bars, Donut],
   template: `
-  <main class="page" id="content">
+  <main class="page" id="content" tabindex="-1">
     <header class="head">
       <div>
         <span class="kicker">Overview</span>
@@ -47,10 +48,10 @@ import { completion, count, money, pretty, audienceByAge, catalogByPrice, revenu
         <div class="card fill">
           <header>
             <div><h2>Analytics overview</h2></div>
-            <div class="seg" role="group" aria-label="Chart basis">
-              <button [class.on]="mode() === 'aud'" (click)="mode.set('aud')" [attr.aria-pressed]="mode() === 'aud'">Audience</button>
-              <button [class.on]="mode() === 'cat'" (click)="mode.set('cat')" [attr.aria-pressed]="mode() === 'cat'">Catalog</button>
-            </div>
+            <mat-button-toggle-group class="seg" [value]="mode()" (change)="mode.set($event.value)" aria-label="Chart basis" hideSingleSelectionIndicator>
+              <mat-button-toggle value="aud">Audience</mat-button-toggle>
+              <mat-button-toggle value="cat">Catalog</mat-button-toggle>
+            </mat-button-toggle-group>
           </header>
           <div class="lg" style="margin-bottom:14px">
             <span><i [style.background]="series().s[0].color"></i>{{ series().s[0].name }}</span>
@@ -92,7 +93,7 @@ import { completion, count, money, pretty, audienceByAge, catalogByPrice, revenu
           <div class="list">
             @for (p of v.best; track p.id) {
               <a class="li" [routerLink]="['/products', p.id]">
-                <span class="pthumb"><img [src]="p.thumbnail" [alt]="" loading="lazy"/></span>
+                <span class="pthumb"><img [src]="p.thumbnail" alt="" loading="lazy"/></span>
                 <div style="flex:1;min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ p.title }}</b><p>{{ p.prettyCat }}</p></div>
                 <span class="stars"><nd-icon name="star"/>{{ p.rating }}</span>
               </a>

@@ -7,7 +7,7 @@ import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
 @Component({
   imports: [RouterLink, Icon, Skel, ErrorBox, Avatar],
   template: `
-  <main class="page" id="content">
+  <main class="page" id="content" tabindex="-1">
     <a class="back" routerLink="/users"><nd-icon name="back"/>All users</a>
     @if (q.state().error) { <nd-error msg="This user could not be loaded." (retry)="q.reload()"/> }
     @else if (q.state().loading || !q.state().data) { <div class="card"><nd-skel h="11rem"/></div><div class="card"><nd-skel h="9rem"/></div> }

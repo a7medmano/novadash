@@ -5,7 +5,7 @@ import { Icon } from '../core/ui';
 @Component({
   imports: [RouterLink, Icon],
   template: `
-  <main class="page" id="content">
+  <main class="page" id="content" tabindex="-1">
     <div class="card empty" style="padding:56px 20px">
       <span class="kicker" style="justify-content:center">404</span>
       <h1 style="margin:14px 0 8px">This page does not exist</h1>

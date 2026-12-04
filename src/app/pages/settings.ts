@@ -1,10 +1,13 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { MatSlideToggle } from '@angular/material/slide-toggle';
+import { Store } from '@ngrx/store';
 import { Avatar, Icon } from '../core/ui';
+import { SettingKey, SettingsActions, settingsFeature } from '../state/settings.state';
 
 @Component({
-  imports: [Avatar, Icon],
+  imports: [Avatar, Icon, MatSlideToggle],
   template: `
-  <main class="page" id="content">
+  <main class="page" id="content" tabindex="-1">
     <header class="head">
       <div>
         <span class="kicker">Settings</span>
@@ -16,12 +19,12 @@ import { Avatar, Icon } from '../core/ui';
     <div class="card" style="max-width:44rem">
       <div class="who" style="margin-bottom:18px">
         <nd-avatar name="Ahmed Sobhi" size="3.2rem"/>
-        <div><b>Ahmed Sobhi</b><small>Full stack developer</small></div>
+        <div><b>Ahmed Sobhi</b><small>Angular frontend developer</small></div>
       </div>
       @for (o of opts; track o.k) {
         <div class="sw">
-          <div><b>{{ o.l }}</b><small>{{ o.d }}</small></div>
-          <button class="tg" role="switch" [class.on]="on()[o.k]" [attr.aria-checked]="on()[o.k]" [attr.aria-label]="o.l" (click)="toggle(o.k)"></button>
+          <div><b [id]="'sw-' + o.k">{{ o.l }}</b><small [id]="'sd-' + o.k">{{ o.d }}</small></div>
+          <mat-slide-toggle [checked]="prefs()[o.k]" (change)="toggle(o.k)" [aria-label]="o.l" hideIcon/>
         </div>
       }
       <div class="card-foot" style="margin-top:18px">
@@ -32,14 +35,14 @@ import { Avatar, Icon } from '../core/ui';
   </main>`,
 })
 export class Settings {
-  opts = [
+  private store = inject(Store);
+  opts: { k: SettingKey; l: string; d: string }[] = [
     { k: 'email', l: 'Email notifications', d: 'A weekly summary of the dashboard' },
     { k: 'push', l: 'Push alerts', d: 'Activity spikes and new users' },
     { k: 'reports', l: 'Monthly reports', d: 'A report on the first of each month' },
   ];
-  private defaults = { email: true, push: false, reports: true };
-  on = signal<Record<string, boolean>>({ ...this.defaults, ...JSON.parse(localStorage.getItem('nd-settings') ?? '{}') });
-  active = computed(() => Object.values(this.on()).filter(Boolean).length);
-  toggle(k: string) { this.on.update(o => { const n = { ...o, [k]: !o[k] }; localStorage.setItem('nd-settings', JSON.stringify(n)); return n; }); }
-  reset() { this.on.set({ ...this.defaults }); localStorage.setItem('nd-settings', JSON.stringify(this.defaults)); }
+  prefs = this.store.selectSignal(settingsFeature.selectPrefs);
+  active = this.store.selectSignal(settingsFeature.selectActiveCount);
+  toggle(key: SettingKey) { this.store.dispatch(SettingsActions.toggle({ key })); }
+  reset() { this.store.dispatch(SettingsActions.reset()); }
 }

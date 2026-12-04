@@ -1,0 +1,29 @@
+// Angular Material theme for NovaDash: dark base with the violet accent the app already uses.
+// Material supplies behaviour and accessibility (select, slide toggle, button toggle, tooltip, overlay);
+// the colours, radii and type below keep those parts looking like the rest of the app.
+@use '@angular/material' as mat;
+
+html {
+  color-scheme: dark;
+  @include mat.theme((
+    color: (theme-type: dark, primary: mat.$violet-palette),
+    typography: (plain-family: 'Bricolage Grotesque, Archivo, system-ui, sans-serif', brand-family: 'Bricolage Grotesque, Archivo, system-ui, sans-serif'),
+    density: -2,
+  ));
+  @include mat.theme-overrides((
+    primary: #8b5cf6,
+    on-primary: #ffffff,
+    primary-container: #4c1d95,
+    on-primary-container: #ede9fe,
+    surface: #0b0b0e,
+    on-surface: #ededf2,
+    on-surface-variant: #9a9aa6,
+    surface-container: #0b0b0e,
+    surface-container-high: #111116,
+    surface-container-highest: #16161c,
+    outline: rgba(255, 255, 255, 0.12),
+    outline-variant: rgba(255, 255, 255, 0.12),
+    secondary-container: #4c1d95,
+    on-secondary-container: #ede9fe,
+  ));
+}

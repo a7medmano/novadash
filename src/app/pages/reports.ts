@@ -8,7 +8,7 @@ import { completion, money, revenue, usd } from '../core/stats';
 @Component({
   imports: [RouterLink, Skel, ErrorBox, Icon],
   template: `
-  <main class="page" id="content">
+  <main class="page" id="content" tabindex="-1">
     <header class="head">
       <div>
         <span class="kicker">Reports</span>

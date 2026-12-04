@@ -1,12 +1,14 @@
+import { MatFormField } from '@angular/material/form-field';
+import { MatOption, MatSelect } from '@angular/material/select';
 import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Api, query } from '../core/api';
 import { Avatar, ErrorBox, Icon, Pager, Skel } from '../core/ui';
 
 @Component({
-  imports: [RouterLink, Icon, Skel, ErrorBox, Avatar, Pager],
+  imports: [MatFormField, MatSelect, MatOption, RouterLink, Icon, Skel, ErrorBox, Avatar, Pager],
   template: `
-  <main class="page" id="content">
+  <main class="page" id="content" tabindex="-1">
     <header class="head">
       <div>
         <span class="kicker">People</span>
@@ -20,12 +22,16 @@ import { Avatar, ErrorBox, Icon, Pager, Skel } from '../core/ui';
         <nd-icon name="search"/>
         <input type="search" placeholder="Search name, email, city..." [value]="term()" (input)="onTerm($any($event.target).value)" aria-label="Search users"/>
       </label>
-      <select [value]="gender()" (change)="gender.set($any($event.target).value); page.set(1)" aria-label="Filter by gender">
-        <option value="">All genders</option><option value="male">Male</option><option value="female">Female</option>
-      </select>
-      <select [value]="sort()" (change)="sort.set($any($event.target).value); page.set(1)" aria-label="Sort users">
-        <option value="id">Default order</option><option value="name">Name A-Z</option><option value="age">Oldest first</option><option value="young">Youngest first</option>
-      </select>
+      <mat-form-field class="nd-select" appearance="outline" subscriptSizing="dynamic">
+        <mat-select [value]="gender()" (selectionChange)="gender.set($event.value); page.set(1)" aria-label="Filter by gender" panelClass="nd-panel">
+        <mat-option value="">All genders</mat-option><mat-option value="male">Male</mat-option><mat-option value="female">Female</mat-option>
+      </mat-select>
+      </mat-form-field>
+      <mat-form-field class="nd-select" appearance="outline" subscriptSizing="dynamic">
+        <mat-select [value]="sort()" (selectionChange)="sort.set($event.value); page.set(1)" aria-label="Sort users" panelClass="nd-panel">
+        <mat-option value="id">Default order</mat-option><mat-option value="name">Name A-Z</mat-option><mat-option value="age">Oldest first</mat-option><mat-option value="young">Youngest first</mat-option>
+      </mat-select>
+      </mat-form-field>
     </div>
 
     <div class="card tw-card">

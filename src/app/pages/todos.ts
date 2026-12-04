@@ -1,3 +1,4 @@
+import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';
 import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
@@ -5,9 +6,9 @@ import { Api, query } from '../core/api';
 import { ErrorBox, Icon, Pager, Skel } from '../core/ui';
 
 @Component({
-  imports: [RouterLink, Icon, Skel, ErrorBox, Pager],
+  imports: [MatButtonToggleGroup, MatButtonToggle, RouterLink, Icon, Skel, ErrorBox, Pager],
   template: `
-  <main class="page" id="content">
+  <main class="page" id="content" tabindex="-1">
     <header class="head">
       <div>
         <span class="kicker">Work</span>
@@ -21,11 +22,9 @@ import { ErrorBox, Icon, Pager, Skel } from '../core/ui';
         <nd-icon name="search"/>
         <input type="search" placeholder="Search tasks..." [value]="term()" (input)="onTerm($any($event.target).value)" aria-label="Search todos"/>
       </label>
-      <div class="seg" role="group" aria-label="Filter by status">
-        @for (s of statuses; track s.v) {
-          <button [class.on]="status() === s.v" (click)="status.set(s.v); page.set(1)" [attr.aria-pressed]="status() === s.v">{{ s.l }}</button>
-        }
-      </div>
+      <mat-button-toggle-group class="seg" [value]="status()" (change)="status.set($event.value); page.set(1)" aria-label="Filter by status" hideSingleSelectionIndicator>
+        @for (s of statuses; track s.v) { <mat-button-toggle [value]="s.v">{{ s.l }}</mat-button-toggle> }
+      </mat-button-toggle-group>
     </div>
 
     <div class="card">

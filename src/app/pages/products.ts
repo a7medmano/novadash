@@ -1,3 +1,5 @@
+import { MatFormField } from '@angular/material/form-field';
+import { MatOption, MatSelect } from '@angular/material/select';
 import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Api, query } from '../core/api';
@@ -6,9 +8,9 @@ import { ErrorBox, Icon, Pager, Skel } from '../core/ui';
 import { pretty } from '../core/stats';
 
 @Component({
-  imports: [RouterLink, Icon, Skel, ErrorBox, Pager, DecimalPipe],
+  imports: [MatFormField, MatSelect, MatOption, RouterLink, Icon, Skel, ErrorBox, Pager, DecimalPipe],
   template: `
-  <main class="page" id="content">
+  <main class="page" id="content" tabindex="-1">
     <header class="head">
       <div>
         <span class="kicker">Catalog</span>
@@ -22,13 +24,17 @@ import { pretty } from '../core/stats';
         <nd-icon name="search"/>
         <input type="search" placeholder="Search products, brands, tags..." [value]="term()" (input)="onTerm($any($event.target).value)" aria-label="Search products"/>
       </label>
-      <select [value]="cat()" (change)="cat.set($any($event.target).value); page.set(1)" aria-label="Filter by category">
-        <option value="">All categories</option>
-        @for (c of cats(); track c) { <option [value]="c">{{ c }}</option> }
-      </select>
-      <select [value]="sort()" (change)="sort.set($any($event.target).value); page.set(1)" aria-label="Sort products">
-        <option value="id">Default order</option><option value="rating">Top rated</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option>
-      </select>
+      <mat-form-field class="nd-select" appearance="outline" subscriptSizing="dynamic">
+        <mat-select [value]="cat()" (selectionChange)="cat.set($event.value); page.set(1)" aria-label="Filter by category" panelClass="nd-panel">
+        <mat-option value="">All categories</mat-option>
+        @for (c of cats(); track c) { <mat-option [value]="c">{{ c }}</mat-option> }
+      </mat-select>
+      </mat-form-field>
+      <mat-form-field class="nd-select" appearance="outline" subscriptSizing="dynamic">
+        <mat-select [value]="sort()" (selectionChange)="sort.set($event.value); page.set(1)" aria-label="Sort products" panelClass="nd-panel">
+        <mat-option value="id">Default order</mat-option><mat-option value="rating">Top rated</mat-option><mat-option value="low">Price: low to high</mat-option><mat-option value="high">Price: high to low</mat-option>
+      </mat-select>
+      </mat-form-field>
     </div>
 
     @if (q.state().error) { <nd-error [msg]="q.state().error!" (retry)="q.reload()"/> }

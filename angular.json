@@ -50,6 +50,7 @@
               }
             ],
             "styles": [
+              "src/material-theme.scss",
               "src/styles.css"
             ]
           },
@@ -94,7 +95,11 @@
           "options": {
             "tsConfig": "tsconfig.spec.json",
             "polyfills": [],
-            "karmaConfig": "karma.conf.js"
+            "karmaConfig": "karma.conf.js",
+            "styles": [
+              "src/material-theme.scss",
+              "src/styles.css"
+            ]
           }
         }
       }

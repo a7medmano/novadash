@@ -2,7 +2,9 @@ import { Title } from '@angular/platform-browser';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { provideStore } from '@ngrx/store';
 import { routes } from './app.routes';
+import { settingsFeature } from './state/settings.state';
 
 describe('routes', () => {
   const paths = routes.map(r => r.path);
@@ -41,7 +43,7 @@ describe('routes', () => {
 
 describe('router navigation', () => {
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    TestBed.configureTestingModule({ providers: [provideRouter(routes), provideStore({ [settingsFeature.name]: settingsFeature.reducer })] });
   });
 
   it('shows the not-found page for an unknown URL', async () => {
