@@ -8,6 +8,15 @@ There is no backend. Every figure is computed in the browser from API responses.
 
 Live URL: https://novadash-ng.vercel.app/
 
+## Screenshots
+
+Live demo: https://novadash-ng.vercel.app/
+
+<p>
+  <img src="docs/screenshots/desktop.webp" alt="novadash on desktop" width="68%" />
+  <img src="docs/screenshots/mobile.webp" alt="novadash on a phone" width="22%" />
+</p>
+
 ## Stack
 
 - Angular 22.3 (standalone components, signals, lazy-loaded routes)
