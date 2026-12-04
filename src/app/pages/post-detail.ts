@@ -1,0 +1,57 @@
+import { Component, inject, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { forkJoin, of, catchError, switchMap, map } from 'rxjs';
+import { Api, query, Post } from '../core/api';
+import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
+
+@Component({
+  imports: [RouterLink, Icon, Skel, ErrorBox, Avatar],
+  template: `
+  <main class="page" id="content">
+    <a class="back" routerLink="/posts"><nd-icon name="back"/>All posts</a>
+    @if (q.state().error) { <nd-error msg="This post could not be loaded." (retry)="q.reload()"/> }
+    @else if (q.state().loading || !q.state().data) { <div class="card"><nd-skel h="9rem"/></div><div class="card"><nd-skel h="7rem"/></div> }
+    @else {
+      @let v = q.state().data!;
+      <article class="card">
+        <div class="tags" style="margin-bottom:12px">@for (t of v.post.tags; track t) { <span class="tag">{{ t }}</span> }</div>
+        <h1 style="margin:0 0 12px;max-width:26ch">{{ v.post.title }}</h1>
+        <p class="prose" style="max-width:70ch">{{ v.post.body }}</p>
+        <div class="meta" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line-2)">
+          <span><nd-icon name="eye"/>{{ v.post.views }} views</span>
+          <span><nd-icon name="heart"/>{{ v.post.reactions.likes }} likes</span>
+          @if (v.author) {
+            <a [routerLink]="['/users', v.author.id]" style="color:var(--acc-2);display:inline-flex;align-items:center;gap:7px">
+              <nd-avatar [src]="v.author.image" [name]="v.author.firstName" size="1.6rem"/>{{ v.author.firstName }} {{ v.author.lastName }}
+            </a>
+          }
+        </div>
+      </article>
+
+      <div class="card">
+        <header><h2>Comments</h2><span class="tag b">JSONPlaceholder</span></header>
+        @if (!v.comments.length) {
+          <div class="empty"><b>No comments</b>JSONPlaceholder only carries comments for posts 1-100, so this post has none.</div>
+        }
+        <div class="list">
+          @for (c of v.comments; track c.id) {
+            <div class="li">
+              <nd-avatar [name]="c.name" size="2.1rem"/>
+              <div style="flex:1;min-width:0"><b>{{ c.name }}</b><p class="mono" style="font-size:.75rem">{{ c.email }}</p><p>{{ c.body }}</p></div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </main>`,
+})
+export class PostDetail {
+  private api = inject(Api);
+  id = input.required<string>();
+  q = query(() => this.api.post(this.id()).pipe(
+    switchMap((post: Post) => forkJoin({
+      author: this.api.user(String(post.userId)).pipe(catchError(() => of(null))),
+      comments: this.api.comments(this.id()).pipe(catchError(() => of([]))),
+    }).pipe(map(x => ({ post, ...x })))),
+  ));
+}

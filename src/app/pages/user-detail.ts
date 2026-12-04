@@ -1,0 +1,74 @@
+import { Component, computed, inject, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { forkJoin } from 'rxjs';
+import { Api, query } from '../core/api';
+import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
+
+@Component({
+  imports: [RouterLink, Icon, Skel, ErrorBox, Avatar],
+  template: `
+  <main class="page" id="content">
+    <a class="back" routerLink="/users"><nd-icon name="back"/>All users</a>
+    @if (q.state().error) { <nd-error msg="This user could not be loaded." (retry)="q.reload()"/> }
+    @else if (q.state().loading || !q.state().data) { <div class="card"><nd-skel h="11rem"/></div><div class="card"><nd-skel h="9rem"/></div> }
+    @else {
+      @let v = q.state().data!; @let u = v.user;
+      <div class="card">
+        <div class="who" style="gap:16px;flex-wrap:wrap;align-items:flex-start">
+          <nd-avatar [src]="u.image" [name]="u.firstName + ' ' + u.lastName" size="4.5rem"/>
+          <div style="flex:1;min-width:14rem">
+            <h1 style="margin:0">{{ u.firstName }} {{ u.lastName }}</h1>
+            <p class="sub">{{ u.company?.title }} · {{ u.company?.name }}</p>
+            <div class="meta" style="margin-top:10px">
+              <span><nd-icon name="mail"/>{{ u.email }}</span>
+              <span><nd-icon name="phone"/>{{ u.phone }}</span>
+              <span><nd-icon name="pin"/>{{ u.address.city }}, {{ u.address.state }}</span>
+            </div>
+          </div>
+          <div class="chip" style="margin:0">{{ v.posts.length }} posts · {{ v.todos.length }} todos</div>
+        </div>
+      </div>
+
+      <div class="split2">
+        <div class="card">
+          <header><h2>Profile</h2><span class="tag b">DummyJSON</span></header>
+          <dl class="dl">
+            <div><dt>Username</dt><dd>{{ u.username }}</dd></div>
+            <div><dt>Age</dt><dd>{{ u.age }}</dd></div>
+            <div><dt>Gender</dt><dd style="text-transform:capitalize">{{ u.gender }}</dd></div>
+            <div><dt>Birth date</dt><dd>{{ u.birthDate }}</dd></div>
+            <div><dt>University</dt><dd>{{ u.university }}</dd></div>
+            <div><dt>Department</dt><dd>{{ u.company?.department }}</dd></div>
+            <div><dt>Address</dt><dd>{{ u.address.address }}, {{ u.address.postalCode }}</dd></div>
+            <div><dt>Role</dt><dd>{{ u.role }}</dd></div>
+          </dl>
+        </div>
+        <div class="card fill">
+          <header><h2>Todos</h2><span class="chip g" style="margin:0">{{ doneCount() }}/{{ v.todos.length }} done</span></header>
+          @if (!v.todos.length) { <div class="empty"><b>No todos</b>This person has no tasks on record.</div> }
+          <div class="list">
+            @for (t of v.todos; track t.id) {
+              <a class="li" [routerLink]="['/todos', t.id]"><span class="chk" [class.done]="t.completed" aria-hidden="true">@if (t.completed) { <nd-icon name="check"/> }</span><span [class.done-t]="t.completed">{{ t.todo }}</span></a>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <header><h2>Posts</h2><span class="sub">{{ v.posts.length }} written</span></header>
+        @if (!v.posts.length) { <div class="empty"><b>No posts</b>This person has not published anything.</div> }
+        <div class="list">
+          @for (p of v.posts; track p.id) {
+            <a class="li" [routerLink]="['/posts', p.id]"><div><b>{{ p.title }}</b><p>{{ p.body }}</p></div></a>
+          }
+        </div>
+      </div>
+    }
+  </main>`,
+})
+export class UserDetail {
+  private api = inject(Api);
+  id = input.required<string>();
+  q = query(() => forkJoin({ user: this.api.user(this.id()), todos: this.api.userTodos(this.id()), posts: this.api.userPosts(this.id()) }));
+  doneCount = computed(() => this.q.state().data?.todos.filter(t => t.completed).length ?? 0);
+}

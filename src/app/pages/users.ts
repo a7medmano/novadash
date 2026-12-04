@@ -1,0 +1,76 @@
+import { Component, computed, inject, input, linkedSignal, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { Api, query } from '../core/api';
+import { Avatar, ErrorBox, Icon, Pager, Skel } from '../core/ui';
+
+@Component({
+  imports: [RouterLink, Icon, Skel, ErrorBox, Avatar, Pager],
+  template: `
+  <main class="page" id="content">
+    <header class="head">
+      <div>
+        <span class="kicker">People</span>
+        <h1>Users</h1>
+        <p class="lede">{{ total() }} people from DummyJSON. Search by name, email, city or company, then open a record for the full profile.</p>
+      </div>
+    </header>
+
+    <div class="tools">
+      <label class="sbox">
+        <nd-icon name="search"/>
+        <input type="search" placeholder="Search name, email, city..." [value]="term()" (input)="onTerm($any($event.target).value)" aria-label="Search users"/>
+      </label>
+      <select [value]="gender()" (change)="gender.set($any($event.target).value); page.set(1)" aria-label="Filter by gender">
+        <option value="">All genders</option><option value="male">Male</option><option value="female">Female</option>
+      </select>
+      <select [value]="sort()" (change)="sort.set($any($event.target).value); page.set(1)" aria-label="Sort users">
+        <option value="id">Default order</option><option value="name">Name A-Z</option><option value="age">Oldest first</option><option value="young">Youngest first</option>
+      </select>
+    </div>
+
+    <div class="card tw-card">
+      @if (q.state().error) { <nd-error [msg]="q.state().error!" (retry)="q.reload()"/> }
+      @else if (q.state().loading) { <div class="list">@for (i of [1,2,3,4,5,6]; track i) { <nd-skel h="3.2rem"/> }</div> }
+      @else if (!rows().length) { <div class="empty"><b>No matches</b>Nothing here matches "{{ term() }}". Try a shorter search or clear the filters.</div> }
+      @else {
+        <div class="tw">
+          <table>
+            <thead><tr><th>User</th><th class="hide-s">Email</th><th>Location</th><th>Age</th><th class="hide-s">Company</th></tr></thead>
+            <tbody>
+              @for (u of paged(); track u.id) {
+                <tr class="row" tabindex="0" [routerLink]="['/users', u.id]" (keydown.enter)="go(u.id)" (keydown.space)="go(u.id)">
+                  <td class="full"><div class="who"><nd-avatar [src]="u.image" [name]="u.firstName + ' ' + u.lastName"/><div><b>{{ u.firstName }} {{ u.lastName }}</b><small>&#64;{{ u.username }}</small></div></div></td>
+                  <td class="hide-s">{{ u.email }}</td>
+                  <td data-label="Location">{{ u.address.city }}, {{ u.address.stateCode }}</td>
+                  <td data-label="Age">{{ u.age }}</td>
+                  <td class="hide-s">{{ u.company?.name }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <nd-pager [total]="rows().length" [size]="10" [(page)]="page"/>
+      }
+    </div>
+  </main>`,
+})
+export class Users {
+  private api = inject(Api);
+  private router = inject(Router);
+  q0 = input('', { alias: 'q' });
+  term = linkedSignal(() => this.q0() ?? '');
+  gender = signal(''); sort = signal('id'); page = signal(1);
+  q = query(() => this.api.users());
+  total = computed(() => this.q.state().data?.length ?? '...');
+  onTerm(v: string) { this.term.set(v); this.page.set(1); }
+  rows = computed(() => {
+    const t = this.term().toLowerCase().trim();
+    let r = (this.q.state().data ?? []).filter(u => (!this.gender() || u.gender === this.gender()) && (!t || `${u.firstName} ${u.lastName} ${u.email} ${u.username} ${u.address.city} ${u.company?.name ?? ''}`.toLowerCase().includes(t)));
+    if (this.sort() === 'name') r = [...r].sort((a, b) => (a.firstName + a.lastName).localeCompare(b.firstName + b.lastName));
+    if (this.sort() === 'age') r = [...r].sort((a, b) => b.age - a.age);
+    if (this.sort() === 'young') r = [...r].sort((a, b) => a.age - b.age);
+    return r;
+  });
+  paged = computed(() => this.rows().slice((this.page() - 1) * 10, this.page() * 10));
+  go(id: number) { this.router.navigate(['/users', id]); }
+}

@@ -1,0 +1,72 @@
+import { Component, inject, input, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Api, query } from '../core/api';
+import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
+import { pretty } from '../core/stats';
+
+@Component({
+  imports: [RouterLink, Icon, Skel, ErrorBox, Avatar],
+  template: `
+  <main class="page" id="content">
+    <a class="back" routerLink="/products"><nd-icon name="back"/>All products</a>
+    @if (q.state().error) { <nd-error msg="This product could not be loaded." (retry)="q.reload()"/> }
+    @else if (q.state().loading || !q.state().data) { <div class="card"><nd-skel h="20rem"/></div> }
+    @else {
+      @let p = q.state().data!;
+      <div class="card hero">
+        <div class="gal">
+          <div class="big"><img [src]="p.images[sel()] ?? p.thumbnail" [alt]="p.title"/></div>
+          <div class="thumbs" [style.display]="p.images.length > 1 ? null : 'none'">
+            @for (im of p.images; track $index) {
+              <button [class.on]="sel() === $index" (click)="sel.set($index)" [attr.aria-label]="'Show image ' + ($index + 1)" [attr.aria-pressed]="sel() === $index"><img [src]="im" alt=""/></button>
+            }
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+          <div class="tags">
+            <span class="tag">{{ pretty(p.category) }}</span>
+            @for (t of p.tags; track t) { <span class="tag b">{{ t }}</span> }
+          </div>
+          <h1 style="margin:0">{{ p.title }}</h1>
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+            <span class="price" style="font-size:1.75rem">&#36;{{ p.price }}</span>
+            <span class="tag g">{{ p.discountPercentage }}% off</span>
+            <span class="stars"><nd-icon name="star"/>{{ p.rating }}</span>
+          </div>
+          <p class="prose">{{ p.description }}</p>
+          <dl class="dl">
+            <div><dt>Brand</dt><dd>{{ p.brand ?? 'Not listed' }}</dd></div>
+            <div><dt>SKU</dt><dd class="mono">{{ p.sku }}</dd></div>
+            <div><dt>Stock</dt><dd>{{ p.stock }} · {{ p.availabilityStatus }}</dd></div>
+            <div><dt>Warranty</dt><dd>{{ p.warrantyInformation }}</dd></div>
+            <div><dt>Shipping</dt><dd>{{ p.shippingInformation }}</dd></div>
+            <div><dt>Returns</dt><dd>{{ p.returnPolicy }}</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="card">
+        <header><h2>Reviews</h2><span class="sub">{{ p.reviews.length }} on record</span></header>
+        @if (!p.reviews.length) { <div class="empty"><b>No reviews</b>Nobody has reviewed this product yet.</div> }
+        <div class="list">
+          @for (r of p.reviews; track $index) {
+            <div class="li">
+              <nd-avatar [name]="r.reviewerName" size="2.1rem"/>
+              <div style="flex:1;min-width:0">
+                <div class="row2"><b>{{ r.reviewerName }}</b><span class="stars"><nd-icon name="star"/>{{ r.rating }}</span></div>
+                <p>{{ r.comment }}</p>
+                <p class="mono" style="font-size:.72rem;margin-top:4px">{{ r.date.slice(0, 10) }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </main>`,
+})
+export class ProductDetail {
+  pretty = pretty;
+  private api = inject(Api);
+  id = input.required<string>(); sel = signal(0);
+  q = query(() => this.api.product(this.id()));
+}
