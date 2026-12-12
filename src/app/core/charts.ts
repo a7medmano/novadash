@@ -1,6 +1,12 @@
 import { Component, DestroyRef, ElementRef, afterNextRender, computed, effect, inject, input, signal } from '@angular/core';
 import type { ChartOption, EChartsInstance } from './echarts-lib';
-import { Item, Series, columnsOption, donutOption, lineOption, shortLabel } from './chart-options';
+import {
+  Item,
+  Series,
+  columnsOption,
+  donutOption,
+  lineOption
+} from './chart-options';
 
 export type { Series } from './chart-options';
 
