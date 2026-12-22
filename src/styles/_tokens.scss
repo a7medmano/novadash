@@ -1,0 +1,98 @@
+// ============================================================
+// NovaDash — design tokens
+// One Sass source for the values the app reads at runtime: the
+// custom properties below are generated from these variables, so
+// every colour, radius, size and breakpoint has a single name.
+// Same family as the portfolio: black base, violet accent,
+// hairline rules, generous radii, deliberate type ramp.
+// ============================================================
+
+@use 'sass:meta';
+
+// --- colour
+$bg: #000;
+$card: #0b0b0e;
+$card-hi: #0e0e13;
+$line: rgba(255, 255, 255, .12);
+$line-2: rgba(255, 255, 255, .07);
+$fg: #fff;
+$tx: #ededf2;
+$mut: #9a9aa6;
+$acc: #8b5cf6;
+$acc-2: #c4b5fd;
+$acc-deep: #4c1d95;
+$ok: #4ade80;
+$warn: #fbbf24;
+$bad: #fb7185;
+
+// --- radii
+$r-xl: 26px;
+$r-lg: 20px;
+$r-md: 14px;
+$r-12: 12px;
+$r-11: 11px;
+$r-sm: 10px;
+$pill: 999px;
+
+// --- spacing
+$gap: 16px;
+$gap-md: 20px;
+$gap-lg: 24px;
+
+// --- type
+$font: "Bricolage Grotesque", "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+$mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+$ease: cubic-bezier(.22, .61, .36, 1);
+
+$fs-xs: .6875rem;   // 11px
+$fs-sm: .8125rem;   // 13px
+$fs-body: .9375rem; // 15px
+$fs-h3: 1rem;
+$fs-h2: 1.0625rem;
+$fs-h1: 1.75rem;
+$fs-num: 1.75rem;
+
+// --- breakpoints
+$bp-xs: 560px;
+$bp-sm: 720px;
+$bp-md: 900px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+$bp-2xl: 1600px;
+$bp-3xl: 1800px;
+
+:root {
+  --bg: #{$bg};
+  --card: #{$card};
+  --card-hi: #{$card-hi};
+  --line: #{$line};
+  --line-2: #{$line-2};
+  --fg: #{$fg};
+  --tx: #{$tx};
+  --mut: #{$mut};
+  --acc: #{$acc};
+  --acc-2: #{$acc-2};
+  --acc-deep: #{$acc-deep};
+  --ok: #{$ok};
+  --warn: #{$warn};
+  --bad: #{$bad};
+
+  --r-xl: #{$r-xl}; --r-lg: #{$r-lg}; --r-md: #{$r-md}; --r-sm: #{$r-sm}; --pill: #{$pill};
+  --ease: #{meta.inspect($ease)};
+  --font: #{meta.inspect($font)};
+  --mono: #{meta.inspect($mono)};
+
+  --fs-xs: #{$fs-xs};
+  --fs-sm: #{$fs-sm};
+  --fs-body: #{$fs-body};
+  --fs-h3: #{$fs-h3};
+  --fs-h2: #{$fs-h2};
+  --fs-h1: #{$fs-h1};
+  --fs-num: #{$fs-num};
+  --gap: #{$gap};
+}
+@media (min-width: $bp-sm) {
+  :root { --fs-body: 1rem; --fs-h1: 2.25rem; --fs-h2: 1.125rem; --fs-num: 2.125rem; --gap: #{$gap-md}; }
+}
+@media (min-width: $bp-xl) { :root { --fs-h1: 2.5rem; --fs-num: 2.375rem; } }
+@media (min-width: $bp-3xl) { :root { --fs-h1: 2.875rem; --fs-num: 2.75rem; --gap: #{$gap-lg}; } }
