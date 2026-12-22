@@ -27,7 +27,7 @@ import { uiFeature, UiActions } from './state/ui.state';
         <div class="nav flex flex-col gap-0.5">
           @for (n of overview; track n.path) {
             <a class="flex items-center gap-3 rounded-[12px] px-3 py-2.5 text-[.9375rem] font-semibold text-mut transition-[color,background-color,transform] duration-[180ms] ease-[var(--ease)] hover:bg-white/[.055] hover:text-white active:scale-[.985] data-[active=true]:bg-[linear-gradient(100deg,rgba(139,92,246,.95),rgba(76,29,149,.9))] data-[active=true]:text-white data-[active=true]:shadow-[0_10px_26px_rgba(139,92,246,.28)]"
-               #rla="routerLinkActive" [attr.data-active]="rla.isActive" [routerLink]="'/' + n.path" (click)="closeMenu()"><nd-icon [name]="n.icon"/>{{ n.label }}</a>
+               routerLinkActive #rla="routerLinkActive" [attr.data-active]="rla.isActive" [routerLink]="'/' + n.path" (click)="closeMenu()"><nd-icon [name]="n.icon"/>{{ n.label }}</a>
           }
         </div>
       </nav>
@@ -37,7 +37,7 @@ import { uiFeature, UiActions } from './state/ui.state';
         <div class="nav flex flex-col gap-0.5">
           @for (n of data; track n.path) {
             <a class="flex items-center gap-3 rounded-[12px] px-3 py-2.5 text-[.9375rem] font-semibold text-mut transition-[color,background-color,transform] duration-[180ms] ease-[var(--ease)] hover:bg-white/[.055] hover:text-white active:scale-[.985] data-[active=true]:bg-[linear-gradient(100deg,rgba(139,92,246,.95),rgba(76,29,149,.9))] data-[active=true]:text-white data-[active=true]:shadow-[0_10px_26px_rgba(139,92,246,.28)]"
-               #rla="routerLinkActive" [attr.data-active]="rla.isActive" [routerLink]="'/' + n.path" (click)="closeMenu()"><nd-icon [name]="n.icon"/>{{ n.label }}</a>
+               routerLinkActive #rla="routerLinkActive" [attr.data-active]="rla.isActive" [routerLink]="'/' + n.path" (click)="closeMenu()"><nd-icon [name]="n.icon"/>{{ n.label }}</a>
           }
         </div>
       </nav>
@@ -45,7 +45,7 @@ import { uiFeature, UiActions } from './state/ui.state';
       <div class="flex flex-col gap-1">
         <div class="nav flex flex-col gap-0.5">
           <a class="flex items-center gap-3 rounded-[12px] px-3 py-2.5 text-[.9375rem] font-semibold text-mut transition-[color,background-color,transform] duration-[180ms] ease-[var(--ease)] hover:bg-white/[.055] hover:text-white active:scale-[.985] data-[active=true]:bg-[linear-gradient(100deg,rgba(139,92,246,.95),rgba(76,29,149,.9))] data-[active=true]:text-white data-[active=true]:shadow-[0_10px_26px_rgba(139,92,246,.28)]"
-             #rla="routerLinkActive" [attr.data-active]="rla.isActive" routerLink="/settings" (click)="closeMenu()"><nd-icon name="settings"/>Settings</a>
+             routerLinkActive #rla="routerLinkActive" [attr.data-active]="rla.isActive" routerLink="/settings" (click)="closeMenu()"><nd-icon name="settings"/>Settings</a>
         </div>
       </div>
 
