@@ -175,7 +175,7 @@ From the database, through the API: user, post, todo, product, review and cart r
 Computed in the browser from API records: the age-band, price-band, tag and stock charts, and the reports table.
 
 Static or stored only in the browser:
-- The signed-in name and role in the sidebar ("Ahmed Sobhi", "Angular frontend developer") and the "AS" avatar are hard-coded. There is no login or account.
+- The signed-in name and role in the sidebar ("Ahmed Sobhi", "Software Engineer — Angular & .NET") and the "AS" avatar are hard-coded. There is no login or account.
 - Settings toggles are kept in the NgRx store, saved in `localStorage`, and change nothing else.
 - Product photos are seeded Picsum images and avatars come from DiceBear; they are not product photography.
 - "Top regions" is a bar list of US states from user addresses, not a map.

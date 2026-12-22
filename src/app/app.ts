@@ -51,7 +51,7 @@ import { uiFeature, UiActions } from './state/ui.state';
 
       <a class="mt-auto flex items-center gap-[11px] rounded-md border border-line bg-white/3 p-2.5 transition-[border-color,background-color] duration-200 ease-[var(--ease)] hover:border-acc/50 hover:bg-acc/8" routerLink="/settings" (click)="closeMenu()">
         <nd-avatar name="Ahmed Sobhi" size="2.35rem"/>
-        <div><b class="block text-[.875rem] leading-[1.3]">Ahmed Sobhi</b><small class="block text-[.75rem] text-mut">Angular frontend developer</small></div>
+        <div><b class="block text-[.875rem] leading-[1.3]">Ahmed Sobhi</b><small class="block text-[.75rem] text-mut">Software Engineer — Angular & .NET</small></div>
       </a>
       <p class="px-1 text-[.6875rem] leading-normal text-[#8a8a96]">Live figures from the NovaDash API, a .NET service in this repository.</p>
     </aside>

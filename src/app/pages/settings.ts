@@ -19,7 +19,7 @@ import { SettingKey, SettingsActions, settingsFeature } from '../state/settings.
     <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0 max-w-[44rem]">
       <div class="who flex min-w-0 items-center gap-[11px] [&_b]:block [&_b]:font-semibold [&_b]:leading-[1.25] [&_small]:block [&_small]:text-[.75rem] [&_small]:text-mut mb-[18px]">
         <nd-avatar name="Ahmed Sobhi" size="3.2rem"/>
-        <div><b>Ahmed Sobhi</b><small>Angular frontend developer</small></div>
+        <div><b>Ahmed Sobhi</b><small>Software Engineer — Angular & .NET</small></div>
       </div>
       @for (o of opts; track o.k) {
         <div class="sw flex items-center justify-between gap-[18px] border-b border-line-2 py-4 [&:last-child]:border-b-0 [&:last-child]:pb-0 [&:first-of-type]:pt-0 [&_b]:text-[.9375rem] [&_b]:font-semibold [&_small]:mt-0.5 [&_small]:block [&_small]:text-[.8125rem] [&_small]:text-mut">
