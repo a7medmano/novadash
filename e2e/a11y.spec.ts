@@ -31,7 +31,7 @@ test('respects reduced motion', async ({ browser }) => {
   const page = await ctx.newPage();
   await mockApis(page);
   await page.goto('/dashboard');
-  const dur = await page.evaluate(() => getComputedStyle(document.querySelector('main.page')!).animationDuration);
+  const dur = await page.evaluate(() => getComputedStyle(document.querySelector('main#content')!).animationDuration);
   expect(parseFloat(dur)).toBeLessThan(0.01);
   await ctx.close();
 });
