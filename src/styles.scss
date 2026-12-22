@@ -57,12 +57,7 @@
   .side-open{transform:none;box-shadow:24px 0 60px rgba(0,0,0,.6)}
   @media (min-width: t.$bp-lg){ .side-open{box-shadow:none} }
   .nav a .ico{opacity:.9}
-  .nav a.on .ico{opacity:1}
-  .nav a.on{
-    color:#fff;
-    background:linear-gradient(100deg,rgba(t.$acc,.95),rgba(t.$acc-deep,.9));
-    box-shadow:0 10px 26px rgba(t.$acc,.28);
-  }
+  .nav a[data-active=true] .ico{opacity:1}
 
   /* ============================================================ topbar */
   .top{
