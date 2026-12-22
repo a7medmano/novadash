@@ -14,14 +14,14 @@ import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
     @else {
       @let v = q.state().data!;
       <article class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
-        <div class="tags flex flex-wrap gap-1.5" style="margin-bottom:12px">@for (t of v.post.tags; track t) { <span class="tag inline-flex items-center rounded-pill border border-acc/22 bg-acc/14 px-[9px] py-[2px] text-[.6875rem] font-semibold capitalize text-acc-2">{{ t }}</span> }</div>
-        <h1 style="margin:0 0 12px;max-width:26ch">{{ v.post.title }}</h1>
-        <p class="prose" style="max-width:70ch">{{ v.post.body }}</p>
-        <div class="meta flex flex-wrap items-center gap-3.5 text-[.8125rem] text-mut" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line-2)">
+        <div class="tags flex flex-wrap gap-1.5 mb-3">@for (t of v.post.tags; track t) { <span class="tag inline-flex items-center rounded-pill border border-acc/22 bg-acc/14 px-[9px] py-[2px] text-[.6875rem] font-semibold capitalize text-acc-2">{{ t }}</span> }</div>
+        <h1 class="mx-0 mt-0! mb-3 max-w-[26ch]">{{ v.post.title }}</h1>
+        <p class="prose max-w-[70ch]">{{ v.post.body }}</p>
+        <div class="meta flex flex-wrap items-center gap-3.5 text-[.8125rem] text-mut mt-[18px]! border-t border-line-2 pt-[14px]">
           <span><nd-icon name="eye"/>{{ v.post.views }} views</span>
           <span><nd-icon name="heart"/>{{ v.post.reactions.likes }} likes</span>
           @if (v.author) {
-            <a [routerLink]="['/users', v.author.id]" style="color:var(--acc-2);display:inline-flex;align-items:center;gap:7px">
+            <a class="inline-flex items-center gap-[7px] text-acc-2" [routerLink]="['/users', v.author.id]">
               <nd-avatar [src]="v.author.image" [name]="v.author.firstName" size="1.6rem"/>{{ v.author.firstName }} {{ v.author.lastName }}
             </a>
           }
@@ -37,7 +37,7 @@ import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
           @for (c of v.comments; track c.id) {
             <div class="li flex items-start gap-3 rounded-md border border-line-2 bg-white/[.025] p-3 transition-[border-color,background-color,transform] duration-[180ms] ease-[var(--ease)]">
               <nd-avatar [name]="c.name" size="2.1rem"/>
-              <div style="flex:1;min-width:0"><b>{{ c.name }}</b><p class="mono [font-family:var(--mono)] text-[.8125rem] text-mut" style="font-size:.75rem">{{ c.email }}</p><p>{{ c.body }}</p></div>
+              <div class="min-w-0 flex-1"><b>{{ c.name }}</b><p class="mono [font-family:var(--mono)] text-[.8125rem] text-mut text-[.75rem]">{{ c.email }}</p><p>{{ c.body }}</p></div>
             </div>
           }
         </div>

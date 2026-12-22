@@ -236,24 +236,6 @@ tbody tr:last-child td{border-bottom:0}
 .empty b{display:block;color:var(--tx);font-size:1rem;margin-bottom:6px;font-weight:700}
 
 /* settings */
-.sw{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 0;border-bottom:1px solid var(--line-2)}
-.sw:last-child{border-bottom:0;padding-bottom:0}
-.sw:first-of-type{padding-top:0}
-.sw b{font-size:.9375rem;font-weight:600}
-.sw small{display:block;color:var(--mut);font-size:.8125rem;margin-top:2px}
-.tg{
-  width:46px;height:26px;border-radius:var(--pill);border:1px solid var(--line);flex:none;
-  background:rgba(255,255,255,.09);position:relative;cursor:pointer;
-  transition:background .22s var(--ease),border-color .22s var(--ease);
-}
-.tg::after{
-  content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;
-  background:#fff;transition:left .22s var(--ease);box-shadow:0 1px 3px rgba(0,0,0,.4);
-}
-.tg.on{background:linear-gradient(135deg,t.$acc,#6d28d9);border-color:transparent}
-.tg.on::after{left:23px}
-.tg:hover{background:rgba(255,255,255,.16)}
-.tg.on:hover{background:linear-gradient(135deg,#9d70f8,#7c3aed)}
 
 .hide-s{display:none}
 @media (min-width: t.$bp-sm){ .hide-s{display:table-cell} }

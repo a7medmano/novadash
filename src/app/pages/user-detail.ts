@@ -14,18 +14,18 @@ import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
     @else {
       @let v = q.state().data!; @let u = v.user;
       <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
-        <div class="who flex min-w-0 items-center gap-[11px] [&>b]:block [&>b]:font-semibold [&>b]:leading-[1.25] [&>small]:block [&>small]:text-[.75rem] [&>small]:text-mut" style="gap:16px;flex-wrap:wrap;align-items:flex-start">
+        <div class="who flex min-w-0 items-center gap-[11px] [&>b]:block [&>b]:font-semibold [&>b]:leading-[1.25] [&>small]:block [&>small]:text-[.75rem] [&>small]:text-mut flex-wrap items-start gap-4">
           <nd-avatar [src]="u.image" [name]="u.firstName + ' ' + u.lastName" size="4.5rem"/>
-          <div style="flex:1;min-width:14rem">
-            <h1 style="margin:0">{{ u.firstName }} {{ u.lastName }}</h1>
+          <div class="min-w-[14rem] flex-1">
+            <h1 class="m-0!">{{ u.firstName }} {{ u.lastName }}</h1>
             <p class="sub">{{ u.company?.title }} · {{ u.company?.name }}</p>
-            <div class="meta flex flex-wrap items-center gap-3.5 text-[.8125rem] text-mut" style="margin-top:10px">
+            <div class="meta flex flex-wrap items-center gap-3.5 text-[.8125rem] text-mut mt-2.5">
               <span><nd-icon name="mail"/>{{ u.email }}</span>
               <span><nd-icon name="phone"/>{{ u.phone }}</span>
               <span><nd-icon name="pin"/>{{ u.address.city }}, {{ u.address.state }}</span>
             </div>
           </div>
-          <div class="chip mt-[7px] inline-flex items-center gap-[5px] whitespace-nowrap rounded-pill border border-line-2 bg-white/5 px-2 py-[2px] text-[.6875rem] font-semibold text-mut" style="margin:0">{{ v.posts.length }} posts · {{ v.todos.length }} todos</div>
+          <div class="chip mt-[7px] inline-flex items-center gap-[5px] whitespace-nowrap rounded-pill border border-line-2 bg-white/5 px-2 py-[2px] text-[.6875rem] font-semibold text-mut m-0!">{{ v.posts.length }} posts · {{ v.todos.length }} todos</div>
         </div>
       </div>
 
@@ -35,7 +35,7 @@ import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
           <dl class="dl grid grid-cols-1 gap-x-6 gap-y-3.5 xs:grid-cols-2 xl:grid-cols-3">
             <div><dt>Username</dt><dd>{{ u.username }}</dd></div>
             <div><dt>Age</dt><dd>{{ u.age }}</dd></div>
-            <div><dt>Gender</dt><dd style="text-transform:capitalize">{{ u.gender }}</dd></div>
+            <div><dt>Gender</dt><dd class="capitalize">{{ u.gender }}</dd></div>
             <div><dt>Birth date</dt><dd>{{ u.birthDate }}</dd></div>
             <div><dt>University</dt><dd>{{ u.university }}</dd></div>
             <div><dt>Department</dt><dd>{{ u.company?.department }}</dd></div>
@@ -44,7 +44,7 @@ import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
           </dl>
         </div>
         <div class="card fill relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0 flex flex-col">
-          <header><h2>Todos</h2><span class="chip g mt-[7px] inline-flex items-center gap-[5px] whitespace-nowrap rounded-pill border border-line-2 bg-white/5 px-2 py-[2px] text-[.6875rem] font-semibold text-mut" style="margin:0">{{ doneCount() }}/{{ v.todos.length }} done</span></header>
+          <header><h2>Todos</h2><span class="chip g mt-[7px] inline-flex items-center gap-[5px] whitespace-nowrap rounded-pill border border-line-2 bg-white/5 px-2 py-[2px] text-[.6875rem] font-semibold text-mut m-0!">{{ doneCount() }}/{{ v.todos.length }} done</span></header>
           @if (!v.todos.length) { <div class="empty"><b>No todos</b>This person has no tasks on record.</div> }
           <div class="list flex flex-col gap-2">
             @for (t of v.todos; track t.id) {

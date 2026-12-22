@@ -40,7 +40,7 @@ import { money, pretty, audienceByAge, catalogByPrice } from '../core/stats';
         </a>
         <a class="card stat relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0 transition-[border-color,transform,background-color] duration-[220ms] ease-[var(--ease)] hover:border-acc/55 hover:bg-card-hi hover:-translate-y-[3px] active:-translate-y-px flex items-center gap-3.5 overflow-hidden after:pointer-events-none after:absolute after:right-[-35%] after:bottom-[-75%] after:left-[42%] after:h-[150%] after:bg-[radial-gradient(closest-side,var(--glow,rgba(139,92,246,.22)),transparent)] after:content-['']" routerLink="/products" style="--ib:rgba(240,171,252,.14);--ic:#f0abfc;--glow:rgba(240,171,252,.2)">
           <span class="sico grid h-11 w-11 flex-none place-items-center rounded-md bg-[var(--ib,rgba(139,92,246,.16))] text-[color:var(--ic,var(--acc-2))] text-[1.05rem] shadow-[inset_0_0_0_1px_rgba(255,255,255,.08)]"><nd-icon name="star"/></span>
-          <div><span class="k block text-[length:var(--fs-xs)] font-bold uppercase tracking-[.14em] text-mut">Average rating</span><b class="v mt-[3px] block text-[length:var(--fs-num)] font-extrabold leading-[1.1] tracking-[-.035em] tabular-nums">{{ v.rating }}<span style="font-size:.5em;font-weight:700;color:var(--mut)"> / 5</span></b><span class="chip mt-[7px] inline-flex items-center gap-[5px] whitespace-nowrap rounded-pill border border-line-2 bg-white/5 px-2 py-[2px] text-[.6875rem] font-semibold text-mut">{{ v.products }} products · {{ v.reviews }} reviews</span></div>
+          <div><span class="k block text-[length:var(--fs-xs)] font-bold uppercase tracking-[.14em] text-mut">Average rating</span><b class="v mt-[3px] block text-[length:var(--fs-num)] font-extrabold leading-[1.1] tracking-[-.035em] tabular-nums">{{ v.rating }}<span class="text-[.5em] font-bold text-mut"> / 5</span></b><span class="chip mt-[7px] inline-flex items-center gap-[5px] whitespace-nowrap rounded-pill border border-line-2 bg-white/5 px-2 py-[2px] text-[.6875rem] font-semibold text-mut">{{ v.products }} products · {{ v.reviews }} reviews</span></div>
         </a>
       </section>
 
@@ -53,7 +53,7 @@ import { money, pretty, audienceByAge, catalogByPrice } from '../core/stats';
               <mat-button-toggle value="cat">Catalog</mat-button-toggle>
             </mat-button-toggle-group>
           </header>
-          <div class="lg flex flex-wrap gap-3.5 text-[.8125rem] font-semibold text-mut" style="margin-bottom:14px">
+          <div class="lg flex flex-wrap gap-3.5 text-[.8125rem] font-semibold text-mut mb-3.5">
             <span><i [style.background]="series().s[0].color"></i>{{ series().s[0].name }}</span>
             <span><i [style.background]="series().s[1].color"></i>{{ series().s[1].name }}</span>
           </div>
@@ -94,7 +94,7 @@ import { money, pretty, audienceByAge, catalogByPrice } from '../core/stats';
             @for (p of v.best; track p.id) {
               <a class="li flex items-start gap-3 rounded-md border border-line-2 bg-white/[.025] p-3 transition-[border-color,background-color,transform] duration-[180ms] ease-[var(--ease)] hover:border-acc/50 hover:bg-acc/8 hover:translate-x-0.5" [routerLink]="['/products', p.id]">
                 <span class="pthumb"><img [src]="p.thumbnail" alt="" loading="lazy"/></span>
-                <div style="flex:1;min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ p.title }}</b><p>{{ p.prettyCat }}</p></div>
+                <div class="min-w-0 flex-1"><b class="block overflow-hidden text-ellipsis whitespace-nowrap">{{ p.title }}</b><p>{{ p.prettyCat }}</p></div>
                 <span class="stars inline-flex items-center gap-1 text-[.8125rem] font-bold tabular-nums text-warn"><nd-icon name="star"/>{{ p.rating }}</span>
               </a>
             }

@@ -22,14 +22,14 @@ import { pretty } from '../core/stats';
             }
           </div>
         </div>
-        <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+        <div class="flex min-w-0 flex-col gap-3.5">
           <div class="tags flex flex-wrap gap-1.5">
             <span class="tag inline-flex items-center rounded-pill border border-acc/22 bg-acc/14 px-[9px] py-[2px] text-[.6875rem] font-semibold capitalize text-acc-2">{{ pretty(p.category) }}</span>
             @for (t of p.tags; track t) { <span class="tag b inline-flex items-center rounded-pill border border-acc/22 bg-acc/14 px-[9px] py-[2px] text-[.6875rem] font-semibold capitalize text-acc-2">{{ t }}</span> }
           </div>
-          <h1 style="margin:0">{{ p.title }}</h1>
-          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-            <span class="price font-extrabold text-[1.0625rem] tracking-[-.02em] tabular-nums" style="font-size:1.75rem">&#36;{{ p.price }}</span>
+          <h1 class="m-0!">{{ p.title }}</h1>
+          <div class="flex flex-wrap items-center gap-3.5">
+            <span class="price font-extrabold text-[1.0625rem] tracking-[-.02em] tabular-nums text-[1.75rem]">&#36;{{ p.price }}</span>
             <span class="tag g inline-flex items-center rounded-pill border border-acc/22 bg-acc/14 px-[9px] py-[2px] text-[.6875rem] font-semibold capitalize text-acc-2">{{ p.discountPercentage }}% off</span>
             <span class="stars inline-flex items-center gap-1 text-[.8125rem] font-bold tabular-nums text-warn"><nd-icon name="star"/>{{ p.rating }}</span>
           </div>
@@ -52,10 +52,10 @@ import { pretty } from '../core/stats';
           @for (r of p.reviews; track $index) {
             <div class="li flex items-start gap-3 rounded-md border border-line-2 bg-white/[.025] p-3 transition-[border-color,background-color,transform] duration-[180ms] ease-[var(--ease)]">
               <nd-avatar [name]="r.reviewerName" size="2.1rem"/>
-              <div style="flex:1;min-width:0">
+              <div class="min-w-0 flex-1">
                 <div class="row2 flex items-center justify-between gap-2"><b>{{ r.reviewerName }}</b><span class="stars inline-flex items-center gap-1 text-[.8125rem] font-bold tabular-nums text-warn"><nd-icon name="star"/>{{ r.rating }}</span></div>
                 <p>{{ r.comment }}</p>
-                <p class="mono [font-family:var(--mono)] text-[.8125rem] text-mut" style="font-size:.72rem;margin-top:4px">{{ r.date.slice(0, 10) }}</p>
+                <p class="mono [font-family:var(--mono)] text-[.8125rem] text-mut mt-1 text-[.72rem]">{{ r.date.slice(0, 10) }}</p>
               </div>
             </div>
           }

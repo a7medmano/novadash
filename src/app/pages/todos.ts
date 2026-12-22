@@ -36,9 +36,9 @@ import { ErrorBox, Icon, Pager, Skel } from '../core/ui';
           @for (t of paged(); track t.id) {
             <a class="li flex items-start gap-3 rounded-md border border-line-2 bg-white/[.025] p-3 transition-[border-color,background-color,transform] duration-[180ms] ease-[var(--ease)] hover:border-acc/50 hover:bg-acc/8 hover:translate-x-0.5" [routerLink]="['/todos', t.id]">
               <span class="chk" [class.done]="t.completed" aria-hidden="true">@if (t.completed) { <nd-icon name="check"/> }</span>
-              <span style="flex:1;min-width:0">
-                <span [class.done-t]="t.completed" style="font-size:.9375rem">{{ t.todo }}</span>
-                <span class="meta flex flex-wrap items-center gap-3.5 text-[.8125rem] text-mut" style="margin-top:4px"><span>{{ names().get(t.userId) ?? 'User ' + t.userId }}</span></span>
+              <span class="min-w-0 flex-1">
+                <span class="text-[.9375rem]" [class.done-t]="t.completed">{{ t.todo }}</span>
+                <span class="meta flex flex-wrap items-center gap-3.5 text-[.8125rem] text-mut mt-1"><span>{{ names().get(t.userId) ?? 'User ' + t.userId }}</span></span>
               </span>
               <span class="tag hide-s inline-flex items-center rounded-pill border border-acc/22 bg-acc/14 px-[9px] py-[2px] text-[.6875rem] font-semibold capitalize text-acc-2" [class.g]="t.completed" [class.a]="!t.completed">{{ t.completed ? 'Done' : 'Open' }}</span>
             </a>

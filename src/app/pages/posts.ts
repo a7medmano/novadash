@@ -47,7 +47,7 @@ import { count, top } from '../core/stats';
             <div class="tags flex flex-wrap gap-1.5">@for (t of p.tags; track t) { <span class="tag inline-flex items-center rounded-pill border border-acc/22 bg-acc/14 px-[9px] py-[2px] text-[.6875rem] font-semibold capitalize text-acc-2">{{ t }}</span> }</div>
             <h3>{{ p.title }}</h3>
             <p>{{ p.body }}</p>
-            <div class="meta flex flex-wrap items-center gap-3.5 text-[.8125rem] text-mut" style="margin-top:auto;padding-top:10px">
+            <div class="meta flex flex-wrap items-center gap-3.5 text-[.8125rem] text-mut mt-auto pt-2.5">
               <span><nd-icon name="eye"/>{{ p.views }}</span>
               <span><nd-icon name="heart"/>{{ p.reactions.likes }}</span>
               <span><nd-icon name="users"/>{{ names().get(p.userId) ?? 'User ' + p.userId }}</span>
