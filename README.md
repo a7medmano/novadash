@@ -5,8 +5,6 @@ Built: 2026
 NovaDash is an analytics dashboard: an Angular app on top of a .NET API it owns. The API serves users, posts, todos, products, carts and the figures the dashboard shows, all read from PostgreSQL with EF Core.
 
 - App: https://novadash-ng.vercel.app/
-- API: https://novadash-api.onrender.com
-- API reference (Swagger): https://novadash-api.onrender.com/swagger/index.html
 
 ## Screenshots
 
@@ -29,7 +27,7 @@ API
 - ASP.NET Core 11 (minimal APIs, Swagger UI)
 - EF Core 11 with Npgsql, migrations checked in
 - PostgreSQL 18
-- xUnit-free by design: the API is covered by the web app's end-to-end suite against a live instance
+- No API test project yet: the endpoints are exercised through Swagger, and the web app's end-to-end suite mocks the API
 
 Tooling
 - Jasmine 7 and Karma 6 for unit tests, run in headless Chrome
@@ -76,7 +74,7 @@ export NOVADASH_SCHEMA=novadash
 dotnet run
 ```
 
-It listens on `$PORT` (8080 by default), applies migrations, seeds an empty database and serves Swagger at `/swagger`.
+It listens on `$PORT` (8080 by default), applies migrations, seeds an empty database and serves Swagger UI at `/swagger`.
 
 ## The API
 
@@ -121,7 +119,7 @@ The API owns one PostgreSQL schema, `novadash`, and nothing else:
 
 API on Render (Docker):
 
-- Service `novadash-api`, region Oregon, Docker, root directory `api`, Dockerfile `./Dockerfile`, free plan.
+- Docker, root directory `api`, Dockerfile `./Dockerfile`, free plan, Oregon.
 - Environment: `DATABASE_URL` (Render PostgreSQL), `NOVADASH_SCHEMA=novadash`, `CORS_ORIGINS=https://novadash-ng.vercel.app,http://localhost:4200`.
 - Health check path `/api/health`. The Docker image publishes on `$PORT`.
 
