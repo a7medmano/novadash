@@ -40,79 +40,28 @@ h1,h2,h3,h4{line-height:1.1;letter-spacing:-.02em;font-weight:800}
 :focus-visible{outline:2px solid var(--acc-2);outline-offset:3px;border-radius:8px}
 :focus:not(:focus-visible){outline:none}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--acc);color:#fff;padding:10px 16px;border-radius:var(--pill);font-weight:700;transition:top .2s var(--ease)}
-.skip:focus{top:12px}
 
 .ico{display:inline-flex;width:1.15em;height:1.15em;flex:none}
 .ico svg{width:100%;height:100%}
 
-/* ============================================================ shell */
-.shell{position:relative;z-index:1;min-height:100vh}
-.side{
-  position:fixed;top:0;left:0;bottom:0;width:min(85vw,304px);z-index:60;
-  display:flex;flex-direction:column;gap:24px;padding:18px 14px 20px;
-  background:#050507;border-right:1px solid var(--line);overflow-y:auto;
-  transform:translateX(-102%);transition:transform .3s var(--ease);
-}
-.shell.open .side{transform:none;box-shadow:24px 0 60px rgba(0,0,0,.6)}
-.scrim{display:none}
-.shell.open .scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.68);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border:0;cursor:pointer}
-.main{min-width:0;display:flex;flex-direction:column;min-height:100vh}
 
-@media (min-width: t.$bp-lg){
-  .side{width:272px;transform:none;padding:22px 16px;background:linear-gradient(180deg,#070709,#000 55%);box-shadow:none}
-  .shell.open .scrim{display:none}
-  .main{padding-left:272px}
-  .burger{display:none}
-}
+@media (min-width: t.$bp-lg){ .burger{display:none} }
 
-.brand{display:flex;align-items:center;gap:12px;padding:6px 8px;border-radius:var(--r-md);font-weight:800;font-size:1.125rem;letter-spacing:-.015em;transition:background .2s var(--ease)}
-.brand:hover{background:rgba(255,255,255,.04)}
-.logo{
-  width:36px;height:36px;border-radius:t.$r-11;flex:none;display:grid;place-items:center;
-  background:linear-gradient(135deg,t.$acc,t.$acc-deep);
-  box-shadow:0 0 22px rgba(t.$acc,.45),inset 0 1px 0 rgba(255,255,255,.28);
-}
-.logo svg{width:19px;height:19px}
 
-.nav-group{display:flex;flex-direction:column;gap:4px}
-.nav-label{
-  color:var(--mut);font-size:.625rem;letter-spacing:.22em;text-transform:uppercase;
-  font-weight:700;padding:0 12px 6px;
-}
-.nav{display:flex;flex-direction:column;gap:2px}
-.nav a{
-  display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:t.$r-12;
-  color:var(--mut);font-weight:600;font-size:.9375rem;
-  transition:color .18s var(--ease),background .18s var(--ease),transform .18s var(--ease);
-}
-.nav a:hover{color:#fff;background:rgba(255,255,255,.055)}
-.nav a:active{transform:scale(.985)}
+
+
+/* ============================================================ shell
+   The shell's layout, colour and type are Tailwind utilities in
+   src/app/app.ts. What stays here is state the markup toggles. */
+.side-open{transform:none;box-shadow:24px 0 60px rgba(0,0,0,.6)}
+@media (min-width: t.$bp-lg){ .side-open{box-shadow:none} }
+.nav a .ico{opacity:.9}
+.nav a.on .ico{opacity:1}
 .nav a.on{
   color:#fff;
   background:linear-gradient(100deg,rgba(t.$acc,.95),rgba(t.$acc-deep,.9));
   box-shadow:0 10px 26px rgba(t.$acc,.28);
 }
-.nav a .ico{opacity:.9}
-.nav a.on .ico{opacity:1}
-.nav a .cnt{
-  margin-left:auto;font-size:.6875rem;font-weight:700;color:var(--mut);
-  background:rgba(255,255,255,.06);border-radius:var(--pill);padding:1px 7px;
-  font-variant-numeric:tabular-nums;
-}
-.nav a.on .cnt{background:rgba(0,0,0,.28);color:#fff}
-
-.me{
-  margin-top:auto;display:flex;align-items:center;gap:11px;padding:10px;
-  border-radius:var(--r-md);border:1px solid var(--line);background:rgba(255,255,255,.03);
-  transition:border-color .2s var(--ease),background .2s var(--ease);
-}
-.me:hover{border-color:rgba(t.$acc,.5);background:rgba(t.$acc,.08)}
-.me b{display:block;font-size:.875rem;line-height:1.3}
-.me small{display:block;color:var(--mut);font-size:.75rem}
-.src-note{color:#8a8a96;font-size:.6875rem;line-height:1.5;padding:0 4px}
-.src-note a{color:#8a8a96;border-bottom:1px solid rgba(255,255,255,.18)}
-.src-note a:hover{color:var(--acc-2)}
 
 /* ============================================================ topbar */
 .top{

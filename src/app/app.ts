@@ -11,50 +11,54 @@ import { uiFeature, UiActions } from './state/ui.state';
   selector: 'app-root',
   imports: [RouterOutlet, RouterLink, RouterLinkActive, Icon, Avatar, A11yModule, MatTooltip],
   template: `
-  <a class="skip" href="#content">Skip to content</a>
-  <div class="shell" [class.open]="open()">
-    <aside class="side" id="sidebar" aria-label="Main navigation" [cdkTrapFocus]="open()" [cdkTrapFocusAutoCapture]="open()">
-      <a class="brand" routerLink="/dashboard" (click)="closeMenu()">
-        <span class="logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19V6l12 12V5"/></svg>
+  <a class="absolute left-3 -top-[60px] z-[100] rounded-pill bg-acc px-4 py-2.5 font-bold text-white transition-[top] duration-200 ease-[var(--ease)] focus:top-3" href="#content">Skip to content</a>
+  <div class="relative z-[1] min-h-screen">
+    <aside class="fixed top-0 bottom-0 left-0 z-[60] flex w-[min(85vw,304px)] -translate-x-[102%] flex-col gap-6 overflow-y-auto border-r border-line bg-[#050507] px-3.5 pt-[18px] pb-5 transition-transform duration-300 ease-[var(--ease)] lg:w-[272px] lg:translate-x-0 lg:bg-[linear-gradient(180deg,#070709,#000_55%)] lg:px-4 lg:py-[22px]"
+           [class.side-open]="open()" id="sidebar" aria-label="Main navigation" [cdkTrapFocus]="open()" [cdkTrapFocusAutoCapture]="open()">
+      <a class="flex items-center gap-3 rounded-md px-2 py-1.5 text-[1.125rem] font-extrabold tracking-[-.015em] transition-colors duration-200 ease-[var(--ease)] hover:bg-white/4" routerLink="/dashboard" (click)="closeMenu()">
+        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-[11px] bg-[linear-gradient(135deg,#8b5cf6,#4c1d95)] shadow-[0_0_22px_rgba(139,92,246,.45),inset_0_1px_0_rgba(255,255,255,.28)]" aria-hidden="true">
+          <svg class="h-[19px] w-[19px]" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19V6l12 12V5"/></svg>
         </span>
         NovaDash
       </a>
 
-      <nav class="nav-group" aria-label="Overview">
-        <span class="nav-label">Overview</span>
-        <div class="nav">
+      <nav class="flex flex-col gap-1" aria-label="Overview">
+        <span class="px-3 pb-1.5 text-[.625rem] font-bold uppercase tracking-[.22em] text-mut">Overview</span>
+        <div class="nav flex flex-col gap-0.5">
           @for (n of overview; track n.path) {
-            <a [routerLink]="'/' + n.path" routerLinkActive="on" (click)="closeMenu()"><nd-icon [name]="n.icon"/>{{ n.label }}</a>
+            <a class="flex items-center gap-3 rounded-[12px] px-3 py-2.5 text-[.9375rem] font-semibold text-mut transition-[color,background-color,transform] duration-[180ms] ease-[var(--ease)] hover:bg-white/[.055] hover:text-white active:scale-[.985]"
+               [routerLink]="'/' + n.path" routerLinkActive="on" (click)="closeMenu()"><nd-icon [name]="n.icon"/>{{ n.label }}</a>
           }
         </div>
       </nav>
 
-      <nav class="nav-group" aria-label="Data">
-        <span class="nav-label">Data</span>
-        <div class="nav">
+      <nav class="flex flex-col gap-1" aria-label="Data">
+        <span class="px-3 pb-1.5 text-[.625rem] font-bold uppercase tracking-[.22em] text-mut">Data</span>
+        <div class="nav flex flex-col gap-0.5">
           @for (n of data; track n.path) {
-            <a [routerLink]="'/' + n.path" routerLinkActive="on" (click)="closeMenu()"><nd-icon [name]="n.icon"/>{{ n.label }}</a>
+            <a class="flex items-center gap-3 rounded-[12px] px-3 py-2.5 text-[.9375rem] font-semibold text-mut transition-[color,background-color,transform] duration-[180ms] ease-[var(--ease)] hover:bg-white/[.055] hover:text-white active:scale-[.985]"
+               [routerLink]="'/' + n.path" routerLinkActive="on" (click)="closeMenu()"><nd-icon [name]="n.icon"/>{{ n.label }}</a>
           }
         </div>
       </nav>
 
-      <div class="nav-group">
-        <div class="nav">
-          <a routerLink="/settings" routerLinkActive="on" (click)="closeMenu()"><nd-icon name="settings"/>Settings</a>
+      <div class="flex flex-col gap-1">
+        <div class="nav flex flex-col gap-0.5">
+          <a class="flex items-center gap-3 rounded-[12px] px-3 py-2.5 text-[.9375rem] font-semibold text-mut transition-[color,background-color,transform] duration-[180ms] ease-[var(--ease)] hover:bg-white/[.055] hover:text-white active:scale-[.985]"
+             routerLink="/settings" routerLinkActive="on" (click)="closeMenu()"><nd-icon name="settings"/>Settings</a>
         </div>
       </div>
 
-      <a class="me" routerLink="/settings" (click)="closeMenu()">
+      <a class="mt-auto flex items-center gap-[11px] rounded-md border border-line bg-white/3 p-2.5 transition-[border-color,background-color] duration-200 ease-[var(--ease)] hover:border-acc/50 hover:bg-acc/8" routerLink="/settings" (click)="closeMenu()">
         <nd-avatar name="Ahmed Sobhi" size="2.35rem"/>
-        <div><b>Ahmed Sobhi</b><small>Angular frontend developer</small></div>
+        <div><b class="block text-sm leading-[1.3]">Ahmed Sobhi</b><small class="block text-xs text-mut">Angular frontend developer</small></div>
       </a>
-      <p class="src-note">Live figures from the NovaDash API, a .NET service in this repository.</p>
+      <p class="px-1 text-[.6875rem] leading-normal text-[#8a8a96]">Live figures from the NovaDash API, a .NET service in this repository.</p>
     </aside>
 
-    <div class="scrim" (click)="closeMenu()" aria-hidden="true"></div>
+    <div class="fixed inset-0 z-[55] cursor-pointer border-0 bg-black/70 backdrop-blur-[3px] lg:hidden" [class.hidden]="!open()" (click)="closeMenu()" aria-hidden="true"></div>
 
-    <div class="main">
+    <div class="flex min-h-screen min-w-0 flex-col lg:pl-[272px]">
       <header class="top">
         <button class="iconbtn burger" (click)="toggleMenu()" [attr.aria-expanded]="open()" aria-controls="sidebar" aria-label="Open menu"><nd-icon name="menu"/></button>
         <label class="sbox">
