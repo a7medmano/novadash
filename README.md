@@ -2,15 +2,13 @@
 
 Built: 2026
 
-NovaDash is an analytics dashboard built as an Angular portfolio project. It shows users, posts, todos, products and shopping carts pulled from two public demo APIs, with charts, search, filters, sorting, pagination and a detail page for each record.
+NovaDash is an analytics dashboard: an Angular app on top of a .NET API it owns. The API serves users, posts, todos, products, carts and the figures the dashboard shows, all read from PostgreSQL with EF Core.
 
-There is no backend. Every figure is computed in the browser from API responses.
-
-Live URL: https://novadash-ng.vercel.app/
+- App: https://novadash-ng.vercel.app/
+- API: https://novadash-api.onrender.com
+- API reference (Swagger): https://novadash-api.onrender.com/swagger/index.html
 
 ## Screenshots
-
-Live demo: https://novadash-ng.vercel.app/
 
 <p>
   <img src="docs/screenshots/desktop.webp" alt="novadash on desktop" width="68%" />
@@ -19,42 +17,121 @@ Live demo: https://novadash-ng.vercel.app/
 
 ## Stack
 
+Web app
 - Angular 22.3 (standalone components, signals, lazy-loaded routes)
 - Angular Material and CDK 22 (select, button toggles, slide toggle, tooltip, focus trap, live announcer)
 - Apache ECharts 6 for the line, donut and column charts (lazy-loaded, SVG renderer)
 - NgRx 22 (store and effects) for settings and shell UI state
+- TypeScript 6.0, RxJS 7.8 and Angular HttpClient
+- Sass: `src/styles.scss` compiles to the app stylesheet, with every colour, radius, spacing, type size and breakpoint named in `src/styles/_tokens.scss`, plus a Material theme in `src/material-theme.scss`
+
+API
+- ASP.NET Core 11 (minimal APIs, Swagger UI)
+- EF Core 11 with Npgsql, migrations checked in
+- PostgreSQL 18
+- xUnit-free by design: the API is covered by the web app's end-to-end suite against a live instance
+
+Tooling
 - Jasmine 7 and Karma 6 for unit tests, run in headless Chrome
 - Playwright with axe-core for end-to-end and accessibility tests
-- TypeScript 6.0
-- RxJS 7.8 and Angular HttpClient
-- Plain CSS in `src/styles.css` plus a Material theme in `src/material-theme.scss`. The ranked bar list is plain HTML.
-- Node.js 22 or newer, npm 10 or newer
+- Node.js 22 or newer, npm 10 or newer; .NET SDK 11 to build the API
 
-## Install and run
+## Repository layout
+
+```
+src/                     Angular app
+  styles.scss            app styles, compiled from Sass
+  styles/_tokens.scss    design tokens: colour, radii, spacing, type, breakpoints
+  material-theme.scss    Angular Material theme
+  app/core/api.ts        API client: paging, caching, loading/error state
+api/
+  Dockerfile             multi-stage build for Render
+  NovaDash.Api/
+    Program.cs           host, CORS, Swagger, endpoint mapping
+    Domain/              EF entities
+    Contracts/           response DTOs and mapping
+    Endpoints/           users, posts, todos, products, carts, stats
+    Data/                DbContext, migrations, seed
+    Infrastructure/      connection string, schema guard, query helpers
+e2e/                     Playwright tests, API mocks, static server
+```
+
+## Run it locally
+
+Web app (expects the API below):
 
 ```
 npm ci
 npm start
 ```
 
-The dev server runs at http://localhost:4200.
+The dev server runs at http://localhost:4200. The API base URL is the constant `API` in `src/app/core/api.ts`.
 
-## Build
+API:
 
 ```
-npm run build
+cd api/NovaDash.Api
+export ConnectionStrings__Default="Host=localhost;Database=novadash;Username=postgres;Password=postgres"
+export NOVADASH_SCHEMA=novadash
+dotnet run
 ```
 
-Output goes to `dist/novadash/browser`: `index.html`, one JS bundle, one stylesheet, `favicon.ico` and the lazy route chunks.
+It listens on `$PORT` (8080 by default), applies migrations, seeds an empty database and serves Swagger at `/swagger`.
+
+## The API
+
+Every list endpoint takes `page` (1-based, default 1) and `pageSize` (default 20, max 100) and answers with:
+
+```json
+{ "items": [], "page": 1, "pageSize": 20, "total": 0, "totalPages": 0 }
+```
+
+| Endpoint | Filters and sorting |
+| --- | --- |
+| `GET /api/users` | `search` (name, email, username, city, state, company), `gender`, `role`, `state`, `city`, `minAge`, `maxAge`, `sort` = id, name, age, email, city, state, created, `order` = asc, desc |
+| `GET /api/users/{id}` | one user |
+| `GET /api/users/{id}/posts` | that user's posts |
+| `GET /api/users/{id}/todos` | that user's todos |
+| `GET /api/posts` | `search` (title, body, tags), `tag`, `userId`, `minViews`, `sort` = id, title, views, likes, created |
+| `GET /api/posts/{id}` | one post |
+| `GET /api/posts/{id}/comments` | comments on that post |
+| `GET /api/todos` | `search`, `completed`, `userId`, `sort` = id, task, user, created |
+| `GET /api/todos/{id}` | one todo |
+| `GET /api/products` | `search` (title, description, brand, sku, tags), `category`, `brand`, `minPrice`, `maxPrice`, `minRating`, `inStock`, `sort` = id, title, price, rating, stock, discount, created |
+| `GET /api/products/categories` | product count per category |
+| `GET /api/products/{id}` | one product with its reviews |
+| `GET /api/carts` | `search` (customer, product title), `userId`, `minTotal`, `maxTotal`, `sort` = id, total, discounted, items, user, created |
+| `GET /api/carts/{id}` | one cart with its line items |
+| `GET /api/stats/dashboard` | counts, categories, regions, best rated products and a 30-day timeline, aggregated in SQL |
+| `GET /api/stats/timeline?days=30` | posts, carts and revenue per day |
+| `GET /api/health` | liveness, plus the schema the service is pinned to |
+
+The dashboard reads its figures from `/api/stats/dashboard`; the list pages load the full collections and filter, sort and page them in the browser, which keeps the UI instant.
+
+## Database
+
+The API owns one PostgreSQL schema, `novadash`, and nothing else:
+
+- `Infrastructure/Database.cs` sets `Search Path=novadash` on every connection and creates the schema if it is missing.
+- On start it reads `SELECT current_schema()` and refuses to boot unless it returns `novadash`. Migrations and seeding therefore cannot reach another schema.
+- Migrations live in `api/NovaDash.Api/Migrations` and run on start unless `MIGRATE_ON_STARTUP=false`.
+- `Data/SeedData.cs` writes a fixed data set once, only when the users table is empty: 36 people, 120 posts, 210 comments, 160 todos, 72 products with 198 reviews, and 45 carts built from real line items. Timestamps are spread over the last few months so the timeline has something to show.
 
 ## Deploy
 
-It is a single-page app, so the host must serve `index.html` for any path that is not a file. Otherwise a refresh on `/users/3` returns 404.
+API on Render (Docker):
 
-- Vercel: build command `npm run build`, output directory `dist/novadash/browser`, and a rewrite of all paths to `/index.html`.
-- Any other static host: upload `dist/novadash/browser` and add the same fallback.
+- Service `novadash-api`, region Oregon, Docker, root directory `api`, Dockerfile `./Dockerfile`, free plan.
+- Environment: `DATABASE_URL` (Render PostgreSQL), `NOVADASH_SCHEMA=novadash`, `CORS_ORIGINS=https://novadash-ng.vercel.app,http://localhost:4200`.
+- Health check path `/api/health`. The Docker image publishes on `$PORT`.
 
-No environment variables or secrets are needed.
+Web app on Vercel (project `novadash-ahmed`, domain `novadash-ng.vercel.app`):
+
+```
+npx vercel deploy --prod
+```
+
+`vercel.json` is not needed: the Angular preset builds `dist/novadash/browser` and rewrites unknown paths to `index.html`.
 
 ## Testing
 
@@ -62,22 +139,18 @@ No environment variables or secrets are needed.
 npm test
 ```
 
-Runs the unit tests once in headless Chrome (Jasmine + Karma, via `ng test`). Chrome or Chromium must be installed; set `CHROME_BIN` if it is not on the default path. Use `npx ng test` without `--watch=false` for watch mode.
+Runs the unit tests once in headless Chrome (Jasmine + Karma, via `ng test`). Chrome or Chromium must be installed; set `CHROME_BIN` if it is not on the default path.
 
-102 specs cover:
-- `query()` and `withState`: loading, data, error, retry with `reload()`, refresh via `api.refresh()`, and ignoring a late response from a superseded request.
-- `Api`: request URLs, response unwrapping, request sharing and caching, failed requests not cached, cache reset on refresh. HTTP is mocked with `HttpTestingController`.
-- NgRx settings and UI state: reducers, selectors, localStorage persistence effect, refresh effect.
-- Chart option builders (`chart-options.ts`) and the chart components: inputs, derived values, empty and zero data, accessible labels and hidden data tables.
-- `Pager`, `Avatar`, `ErrorBox`, `Icon`, `Skel`, stats helpers and routes.
+The specs cover `query()` and `withState` (loading, data, error, retry, refresh, late responses), the `Api` client (URLs, paging across several pages, response unwrapping, request sharing, cache reset), NgRx settings and UI state, the chart option builders and chart components, and the shared UI pieces (`Pager`, `Avatar`, `ErrorBox`, `Icon`, `Skel`).
 
 ```
 npm run e2e
 ```
 
-Builds the app, serves `dist/novadash/browser` on port 4310 and runs the Playwright suite on two projects: `desktop-1440` and `mobile-390`. It uses the system Chrome (`/usr/bin/google-chrome`; edit `playwright.config.ts` for another path). DummyJSON and JSONPlaceholder are mocked in `e2e/fixtures.ts`, so runs are offline and deterministic.
-- `e2e/app.spec.ts` (25 tests): navigation, filters, sorting, pagination, detail pages, settings persistence, refresh, 404, no horizontal overflow on mobile.
-- `e2e/a11y.spec.ts` (15 tests per project): axe-core WCAG 2 A/AA scan of 13 routes, the open Material select panel, and reduced motion.
+Builds the app, serves `dist/novadash/browser` on port 4310 and runs the Playwright suite on two projects, `desktop-1440` and `mobile-390`, against the system Chrome (`/usr/bin/google-chrome`; edit `playwright.config.ts` for another path). `e2e/fixtures.ts` mocks the NovaDash API, so runs are offline and deterministic.
+
+- `e2e/app.spec.ts`: navigation, filters, sorting, pagination, detail pages, settings persistence, refresh, 404, no horizontal overflow on mobile.
+- `e2e/a11y.spec.ts`: axe-core WCAG 2 A/AA scan of 13 routes, the open Material select panel, and reduced motion.
 
 Page components are covered by the e2e suite rather than unit tests.
 
@@ -89,61 +162,24 @@ Page components are covered by the e2e suite rather than unit tests.
 - Decorative images use empty `alt`; icon-only buttons have names; text meets AA contrast; `prefers-reduced-motion` is respected.
 - Checked with axe-core against WCAG 2 A and AA. Automated checks do not replace a manual screen reader pass.
 
-## Folder structure
-
-```
-src/
-  index.html          page shell, font links, meta tags
-  main.ts             bootstrap
-  styles.css          design tokens and all styles
-  app/
-    app.ts            shell: sidebar, top bar, global search, refresh button
-    app.config.ts     router, HttpClient and NgRx providers
-    state/            NgRx settings and UI state, effects
-    app.routes.ts     routes (all lazy-loaded)
-    core/
-      api.ts          API client, caching, loading/error state helper
-      stats.ts        functions that compute figures from raw data
-      charts.ts       chart components (ECharts host, plus HTML bars)
-      chart-options.ts  ECharts option builders
-      echarts-lib.ts  lazy ECharts setup
-      ui.ts           icons, skeleton, error box, avatar, pager
-    **/*.spec.ts      unit tests, next to the code they cover
-    pages/            dashboard, analytics, reports, users, posts, todos,
-                      products, settings, not-found, and the detail pages
-public/               favicon
-e2e/                  Playwright tests, API mocks, static server
-playwright.config.ts  Playwright config
-karma.conf.js         Karma config (headless Chrome)
-src/material-theme.scss  Angular Material theme
-```
-
 ## Routes
 
 `/dashboard`, `/analytics`, `/reports`, `/users`, `/users/:id`, `/posts`, `/posts/:id`, `/todos`, `/todos/:id`, `/products`, `/products/:id`, `/settings`. Any other path shows a 404 page.
 
 ## Where the data comes from
 
-Real public APIs, fetched live on every visit (nothing is mocked locally):
+The NovaDash API in `api/`, read live on every visit. Its records are generated by the seed described above: realistic names, cities, products and carts, but not real business data. If the API is down, pages show an error box with a retry button. The refresh button in the top bar clears the cache and refetches everything.
 
-- [DummyJSON](https://dummyjson.com): users, posts, todos, products (with reviews) and carts.
-- [JSONPlaceholder](https://jsonplaceholder.typicode.com): a second set of todos, its users, and post comments.
+## What is real vs generated
 
-Both are demo APIs with fake records. Neither is real business data. If either is down, pages show an error box with a retry button. The refresh button in the top bar clears the cache and refetches everything.
+From the database, through the API: user, post, todo, product, review and cart records, their counts, product ratings and prices, revenue and cart averages, the category and region breakdowns, and the 30-day timeline.
 
-## What is real vs demo
+Computed in the browser from API records: the age-band, price-band, tag and stock charts, and the reports table.
 
-Real data from a live API: user, post, todo, product and review records, counts of each, product ratings and prices.
-
-Derived in the browser from API data (labelled "derived" where it matters in the UI):
-- Revenue: the sum of `discountedTotal` over all carts. The API does not report revenue.
-- Average rating: the mean of product ratings.
-- All charts: they group real attributes (age bands, price bands, post tags, stock per category, users per state). The APIs have no timestamps for records, so there are no time-series or growth charts.
-
-Static, sample or stored only in the browser:
+Static or stored only in the browser:
 - The signed-in name and role in the sidebar ("Ahmed Sobhi", "Angular frontend developer") and the "AS" avatar are hard-coded. There is no login or account.
-- Settings toggles are kept in the NgRx store and saved in the browser's `localStorage` only and change nothing else.
-- JSONPlaceholder has comments for posts 1-100 only, so later posts show an empty comments section.
+- Settings toggles are kept in the NgRx store, saved in `localStorage`, and change nothing else.
+- Product photos are seeded Picsum images and avatars come from DiceBear; they are not product photography.
 - "Top regions" is a bar list of US states from user addresses, not a map.
 
 ## Notes
