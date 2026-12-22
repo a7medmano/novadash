@@ -43,7 +43,7 @@ import { count, top } from '../core/stats';
     @else {
       <div class="cards grid grid-cols-1 gap-[var(--gap)] xs:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
         @for (p of paged(); track p.id) {
-          <a class="card pcard relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0 transition-[border-color,transform,background-color] duration-[220ms] ease-[var(--ease)] hover:border-acc/55 hover:bg-card-hi hover:-translate-y-[3px] active:-translate-y-px" [routerLink]="['/posts', p.id]">
+          <a class="card pcard flex cursor-pointer flex-col gap-2.5 relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0 transition-[border-color,transform,background-color] duration-[220ms] ease-[var(--ease)] hover:border-acc/55 hover:bg-card-hi hover:-translate-y-[3px] active:-translate-y-px" [routerLink]="['/posts', p.id]">
             <div class="tags flex flex-wrap gap-1.5">@for (t of p.tags; track t) { <span class="tag inline-flex items-center rounded-pill border border-acc/22 bg-acc/14 px-[9px] py-[2px] text-[.6875rem] font-semibold capitalize text-acc-2">{{ t }}</span> }</div>
             <h3>{{ p.title }}</h3>
             <p>{{ p.body }}</p>

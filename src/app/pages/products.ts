@@ -43,7 +43,7 @@ import { pretty } from '../core/stats';
     @else {
       <div class="cards grid2 grid grid-cols-2 gap-3 sm:gap-[var(--gap)] lg:grid-cols-3 2xl:grid-cols-4">
         @for (p of paged(); track p.id) {
-          <a class="card pcard relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0 transition-[border-color,transform,background-color] duration-[220ms] ease-[var(--ease)] hover:border-acc/55 hover:bg-card-hi hover:-translate-y-[3px] active:-translate-y-px" [routerLink]="['/products', p.id]">
+          <a class="card pcard flex cursor-pointer flex-col gap-2.5 relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0 transition-[border-color,transform,background-color] duration-[220ms] ease-[var(--ease)] hover:border-acc/55 hover:bg-card-hi hover:-translate-y-[3px] active:-translate-y-px" [routerLink]="['/products', p.id]">
             <div class="im grid aspect-[4/3] place-items-center overflow-hidden rounded-md border border-line-2 bg-[radial-gradient(circle_at_50%_45%,rgba(139,92,246,.20),rgba(255,255,255,.03)_62%)]"><img [src]="p.thumbnail" [alt]="p.title" loading="lazy"/></div>
             <div class="row2 flex items-center justify-between gap-2 items-center">
               <span class="tag inline-flex items-center rounded-pill border border-acc/22 bg-acc/14 px-[9px] py-[2px] text-[.6875rem] font-semibold capitalize text-acc-2">{{ pretty(p.category) }}</span>
