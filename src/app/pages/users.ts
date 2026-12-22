@@ -18,7 +18,7 @@ import { Avatar, ErrorBox, Icon, Pager, Skel } from '../core/ui';
     </header>
 
     <div class="tools">
-      <label class="flex min-w-0 flex-[1_1_100%] max-w-none max-sm:col-span-full sm:flex-[1_1_18rem] sm:max-w-96 items-center gap-[9px] rounded-[12px] border border-line bg-white/4 px-3 py-[9px] text-mut transition-[border-color,background-color,box-shadow] duration-200 ease-[var(--ease)] hover:border-white/24 focus-within:border-acc focus-within:bg-acc/8 focus-within:shadow-[0_0_0_3px_rgba(139,92,246,.16)]>
+      <label class="flex min-w-0 flex-[1_1_100%] max-w-none max-sm:col-span-full sm:flex-[1_1_18rem] sm:max-w-96 items-center gap-[9px] rounded-[12px] border border-line bg-white/4 px-3 py-[9px] text-mut transition-[border-color,background-color,box-shadow] duration-200 ease-[var(--ease)] hover:border-white/24 focus-within:border-acc focus-within:bg-acc/8 focus-within:shadow-[0_0_0_3px_rgba(139,92,246,.16)]">
         <nd-icon name="search"/>
         <input class="min-w-0 flex-1 border-0 bg-transparent text-[.9375rem] text-fg outline-none placeholder:text-[#7c7c88] [&::-webkit-search-cancel-button]:appearance-none" type="search" placeholder="Search name, email, city..." [value]="term()" (input)="onTerm($any($event.target).value)" aria-label="Search users"/>
       </label>
