@@ -17,6 +17,7 @@ NovaDash is an analytics dashboard: an Angular app on top of a .NET API it owns.
 
 Web app
 - Angular 22.3 (standalone components, signals, lazy-loaded routes)
+- Tailwind CSS 4 utilities via PostCSS in `src/tailwind.css`
 - Angular Material and CDK 22 (select, button toggles, slide toggle, tooltip, focus trap, live announcer)
 - Apache ECharts 6 for the line, donut and column charts (lazy-loaded, SVG renderer)
 - NgRx 22 (store and effects) for settings and shell UI state
@@ -26,7 +27,7 @@ Web app
 API
 - ASP.NET Core 11 (minimal APIs)
 - EF Core 11 with Npgsql, migrations checked in
-- PostgreSQL 18
+- PostgreSQL
 - No API test project yet: the endpoints are exercised directly against a running instance, and the web app's end-to-end suite mocks the API
 
 Tooling
