@@ -10,10 +10,10 @@ import { pretty } from '../core/stats';
   <main class="mx-auto flex w-full max-w-[1560px] animate-[rise_.34s_var(--ease)_both] flex-col gap-[var(--gap)] px-4 pt-[18px] pb-14 sm:px-6 sm:pt-[26px] sm:pb-16 lg:px-8 lg:pt-[30px] lg:pb-[72px]" id="content" tabindex="-1">
     <a class="back" routerLink="/products"><nd-icon name="back"/>All products</a>
     @if (q.state().error) { <nd-error msg="This product could not be loaded." (retry)="q.reload()"/> }
-    @else if (q.state().loading || !q.state().data) { <div class="card"><nd-skel h="20rem"/></div> }
+    @else if (q.state().loading || !q.state().data) { <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0"><nd-skel h="20rem"/></div> }
     @else {
       @let p = q.state().data!;
-      <div class="card hero">
+      <div class="card hero relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
         <div class="gal">
           <div class="big"><img [src]="p.images[sel()] ?? p.thumbnail" [alt]="p.title"/></div>
           <div class="thumbs" [style.display]="p.images.length > 1 ? null : 'none'">
@@ -45,7 +45,7 @@ import { pretty } from '../core/stats';
         </div>
       </div>
 
-      <div class="card">
+      <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
         <header><h2>Reviews</h2><span class="sub">{{ p.reviews.length }} on record</span></header>
         @if (!p.reviews.length) { <div class="empty"><b>No reviews</b>Nobody has reviewed this product yet.</div> }
         <div class="list">

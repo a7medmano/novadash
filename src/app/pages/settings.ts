@@ -16,7 +16,7 @@ import { SettingKey, SettingsActions, settingsFeature } from '../state/settings.
       </div>
     </header>
 
-    <div class="card" style="max-width:44rem">
+    <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0" style="max-width:44rem">
       <div class="who" style="margin-bottom:18px">
         <nd-avatar name="Ahmed Sobhi" size="3.2rem"/>
         <div><b>Ahmed Sobhi</b><small>Angular frontend developer</small></div>
@@ -27,9 +27,9 @@ import { SettingKey, SettingsActions, settingsFeature } from '../state/settings.
           <mat-slide-toggle [checked]="prefs()[o.k]" (change)="toggle(o.k)" [aria-label]="o.l" hideIcon/>
         </div>
       }
-      <div class="card-foot" style="margin-top:18px">
+      <div class="card-foot mt-4 flex flex-wrap items-center justify-between gap-2.5 border-t border-line-2 pt-[13px] text-[.75rem] text-mut [&>b]:font-bold [&>b]:text-tx" style="margin-top:18px">
         <span>{{ active() }} of {{ opts.length }} on</span>
-        <button class="btn ghost sm" (click)="reset()"><nd-icon name="refresh"/>Reset to defaults</button>
+        <button class="btn ghost sm inline-flex cursor-pointer items-center justify-center gap-2 rounded-pill border border-transparent bg-[linear-gradient(135deg,#7c3aed,var(--acc-deep))] px-[18px] py-2.5 text-[.875rem] font-bold text-white shadow-[0_0_22px_rgba(139,92,246,.28)] transition-[transform,box-shadow,border-color,background-color,color] duration-[180ms] ease-[var(--ease)] hover:-translate-y-0.5 hover:shadow-[0_0_34px_rgba(139,92,246,.5)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none disabled:transform-none border-line bg-[#0a0714] font-semibold text-tx shadow-none hover:border-acc hover:bg-acc/12 hover:text-white hover:shadow-none px-[14px] py-[7px] text-[.8125rem]" (click)="reset()"><nd-icon name="refresh"/>Reset to defaults</button>
       </div>
     </div>
   </main>`,

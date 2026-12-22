@@ -22,12 +22,12 @@ import { ErrorBox, Icon, Pager, Skel } from '../core/ui';
         <nd-icon name="search"/>
         <input class="min-w-0 flex-1 border-0 bg-transparent text-[.9375rem] text-fg outline-none placeholder:text-[#7c7c88] [&::-webkit-search-cancel-button]:appearance-none" type="search" placeholder="Search tasks..." [value]="term()" (input)="onTerm($any($event.target).value)" aria-label="Search todos"/>
       </label>
-      <mat-button-toggle-group class="seg" [value]="status()" (change)="status.set($event.value); page.set(1)" aria-label="Filter by status" hideSingleSelectionIndicator>
+      <mat-button-toggle-group class="seg inline-flex gap-[2px] rounded-pill border border-line bg-white/5 p-[3px]" [value]="status()" (change)="status.set($event.value); page.set(1)" aria-label="Filter by status" hideSingleSelectionIndicator>
         @for (s of statuses; track s.v) { <mat-button-toggle [value]="s.v">{{ s.l }}</mat-button-toggle> }
       </mat-button-toggle-group>
     </div>
 
-    <div class="card">
+    <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
       @if (q.state().error) { <nd-error [msg]="q.state().error!" (retry)="q.reload()"/> }
       @else if (q.state().loading) { <div class="list">@for (i of [1,2,3,4,5,6,7,8]; track i) { <nd-skel h="3.4rem"/> }</div> }
       @else if (!rows().length) { <div class="empty"><b>No matches</b>No todo matches this filter.</div> }

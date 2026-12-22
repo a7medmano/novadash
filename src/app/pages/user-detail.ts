@@ -10,10 +10,10 @@ import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
   <main class="mx-auto flex w-full max-w-[1560px] animate-[rise_.34s_var(--ease)_both] flex-col gap-[var(--gap)] px-4 pt-[18px] pb-14 sm:px-6 sm:pt-[26px] sm:pb-16 lg:px-8 lg:pt-[30px] lg:pb-[72px]" id="content" tabindex="-1">
     <a class="back" routerLink="/users"><nd-icon name="back"/>All users</a>
     @if (q.state().error) { <nd-error msg="This user could not be loaded." (retry)="q.reload()"/> }
-    @else if (q.state().loading || !q.state().data) { <div class="card"><nd-skel h="11rem"/></div><div class="card"><nd-skel h="9rem"/></div> }
+    @else if (q.state().loading || !q.state().data) { <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0"><nd-skel h="11rem"/></div><div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0"><nd-skel h="9rem"/></div> }
     @else {
       @let v = q.state().data!; @let u = v.user;
-      <div class="card">
+      <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
         <div class="who" style="gap:16px;flex-wrap:wrap;align-items:flex-start">
           <nd-avatar [src]="u.image" [name]="u.firstName + ' ' + u.lastName" size="4.5rem"/>
           <div style="flex:1;min-width:14rem">
@@ -25,12 +25,12 @@ import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
               <span><nd-icon name="pin"/>{{ u.address.city }}, {{ u.address.state }}</span>
             </div>
           </div>
-          <div class="chip" style="margin:0">{{ v.posts.length }} posts · {{ v.todos.length }} todos</div>
+          <div class="chip mt-[7px] inline-flex items-center gap-[5px] whitespace-nowrap rounded-pill border border-line-2 bg-white/5 px-2 py-[2px] text-[.6875rem] font-semibold text-mut" style="margin:0">{{ v.posts.length }} posts · {{ v.todos.length }} todos</div>
         </div>
       </div>
 
       <div class="split2">
-        <div class="card">
+        <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
           <header><h2>Profile</h2><span class="tag b">NovaDash API</span></header>
           <dl class="dl">
             <div><dt>Username</dt><dd>{{ u.username }}</dd></div>
@@ -43,8 +43,8 @@ import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
             <div><dt>Role</dt><dd>{{ u.role }}</dd></div>
           </dl>
         </div>
-        <div class="card fill">
-          <header><h2>Todos</h2><span class="chip g" style="margin:0">{{ doneCount() }}/{{ v.todos.length }} done</span></header>
+        <div class="card fill relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0 flex flex-col">
+          <header><h2>Todos</h2><span class="chip g mt-[7px] inline-flex items-center gap-[5px] whitespace-nowrap rounded-pill border border-line-2 bg-white/5 px-2 py-[2px] text-[.6875rem] font-semibold text-mut" style="margin:0">{{ doneCount() }}/{{ v.todos.length }} done</span></header>
           @if (!v.todos.length) { <div class="empty"><b>No todos</b>This person has no tasks on record.</div> }
           <div class="list">
             @for (t of v.todos; track t.id) {
@@ -54,7 +54,7 @@ import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
         </div>
       </div>
 
-      <div class="card">
+      <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
         <header><h2>Posts</h2><span class="sub">{{ v.posts.length }} written</span></header>
         @if (!v.posts.length) { <div class="empty"><b>No posts</b>This person has not published anything.</div> }
         <div class="list">

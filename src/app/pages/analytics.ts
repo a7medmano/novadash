@@ -19,48 +19,48 @@ import { ageBands, catalogByPrice, audienceByAge, pretty, top, usersByState } fr
 
     @if (q.state().error) { <nd-error [msg]="q.state().error!" (retry)="q.reload()"/> }
     @else if (q.state().loading || !d()) {
-      <div class="split2">@for (i of [1,2,3,4,5,6]; track i) { <div class="card"><nd-skel h="13rem"/></div> }</div>
+      <div class="split2">@for (i of [1,2,3,4,5,6]; track i) { <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0"><nd-skel h="13rem"/></div> }</div>
     } @else {
       @let v = d()!;
       <div class="split2">
-        <div class="card">
+        <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
           <header><h2>Users and posts by age</h2></header>
           <nd-line-chart [labels]="v.age.labels" [series]="v.ageSeries" label="Users and posts by age band"/>
-          <p class="cap">Age bands taken from each user record; posts counted against their author's band.</p>
+          <p class="cap mt-3 text-[.75rem] leading-[1.5] text-mut">Age bands taken from each user record; posts counted against their author's band.</p>
         </div>
-        <div class="card">
+        <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
           <header><h2>Products and reviews by price</h2></header>
           <nd-line-chart [labels]="v.price.labels" [series]="v.priceSeries" label="Products and reviews by price band"/>
-          <p class="cap">Price bands from the product list, with the reviews each band accumulated.</p>
+          <p class="cap mt-3 text-[.75rem] leading-[1.5] text-mut">Price bands from the product list, with the reviews each band accumulated.</p>
         </div>
-        <div class="card">
+        <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
           <header><h2>Users by broad age band</h2></header>
           <nd-columns [items]="v.ages" label="Users by broad age band"/>
-          <p class="cap">Five bands, same user set as above.</p>
+          <p class="cap mt-3 text-[.75rem] leading-[1.5] text-mut">Five bands, same user set as above.</p>
         </div>
-        <div class="card">
+        <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
           <header><h2>Posts by tag</h2><span class="sub">{{ v.postCount }} posts</span></header>
           <nd-bars [items]="v.tags"/>
-          <p class="cap">A post carries several tags, so the bars sum above the post count.</p>
+          <p class="cap mt-3 text-[.75rem] leading-[1.5] text-mut">A post carries several tags, so the bars sum above the post count.</p>
         </div>
-        <div class="card">
+        <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
           <header><h2>Todo completion</h2><span class="sub">{{ v.todoCount }} todos</span></header>
           <nd-donut [items]="v.todoSplit" unit="todos" label="Todo completion"/>
         </div>
-        <div class="card">
+        <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
           <header><h2>Stock by category</h2></header>
           <nd-bars [items]="v.stock"/>
-          <p class="cap">Units in stock summed per product category.</p>
+          <p class="cap mt-3 text-[.75rem] leading-[1.5] text-mut">Units in stock summed per product category.</p>
         </div>
-        <div class="card">
+        <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
           <header><h2>Todos done per person</h2><span class="sub">NovaDash API</span></header>
           <nd-bars [items]="v.jp"/>
-          <p class="cap">Completed todos grouped by the person who owns them.</p>
+          <p class="cap mt-3 text-[.75rem] leading-[1.5] text-mut">Completed todos grouped by the person who owns them.</p>
         </div>
-        <div class="card">
+        <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
           <header><h2>Users by state</h2><span class="sub">{{ v.states }} states</span></header>
           <nd-bars [items]="v.regions"/>
-          <p class="cap">Top states by user count.</p>
+          <p class="cap mt-3 text-[.75rem] leading-[1.5] text-mut">Top states by user count.</p>
         </div>
       </div>
     }

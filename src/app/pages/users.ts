@@ -34,7 +34,7 @@ import { Avatar, ErrorBox, Icon, Pager, Skel } from '../core/ui';
       </mat-form-field>
     </div>
 
-    <div class="card tw-card">
+    <div class="card tw-card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0 max-sm:rounded-none max-sm:border-0 max-sm:bg-transparent max-sm:p-0">
       @if (q.state().error) { <nd-error [msg]="q.state().error!" (retry)="q.reload()"/> }
       @else if (q.state().loading) { <div class="list">@for (i of [1,2,3,4,5,6]; track i) { <nd-skel h="3.2rem"/> }</div> }
       @else if (!rows().length) { <div class="empty"><b>No matches</b>Nothing here matches "{{ term() }}". Try a shorter search or clear the filters.</div> }

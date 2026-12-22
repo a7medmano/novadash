@@ -48,7 +48,7 @@ export class Skel { h = input('1rem'); w = input('100%'); }
   <div class="errbox" role="alert">
     <b>That data did not load</b>
     <span>{{ msg() }}</span>
-    <button class="btn ghost sm" (click)="retry.emit()"><nd-icon name="refresh"/>Try again</button>
+    <button class="btn ghost sm inline-flex cursor-pointer items-center justify-center gap-2 rounded-pill border border-transparent bg-[linear-gradient(135deg,#7c3aed,var(--acc-deep))] px-[18px] py-2.5 text-[.875rem] font-bold text-white shadow-[0_0_22px_rgba(139,92,246,.28)] transition-[transform,box-shadow,border-color,background-color,color] duration-[180ms] ease-[var(--ease)] hover:-translate-y-0.5 hover:shadow-[0_0_34px_rgba(139,92,246,.5)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none disabled:transform-none border-line bg-[#0a0714] font-semibold text-tx shadow-none hover:border-acc hover:bg-acc/12 hover:text-white hover:shadow-none px-[14px] py-[7px] text-[.8125rem]" (click)="retry.emit()"><nd-icon name="refresh"/>Try again</button>
   </div>`,
   imports: [Icon],
 })
@@ -73,9 +73,9 @@ export class Avatar {
   <div class="pager">
     <span class="pg-info">{{ from() }}-{{ to() }} of {{ total() }}</span>
     <div class="pg-btns">
-      <button class="btn ghost sm" [disabled]="page() <= 1" (click)="page.set(page() - 1)" aria-label="Previous page"><nd-icon name="back"/></button>
+      <button class="btn ghost sm inline-flex cursor-pointer items-center justify-center gap-2 rounded-pill border border-transparent bg-[linear-gradient(135deg,#7c3aed,var(--acc-deep))] px-[18px] py-2.5 text-[.875rem] font-bold text-white shadow-[0_0_22px_rgba(139,92,246,.28)] transition-[transform,box-shadow,border-color,background-color,color] duration-[180ms] ease-[var(--ease)] hover:-translate-y-0.5 hover:shadow-[0_0_34px_rgba(139,92,246,.5)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none disabled:transform-none border-line bg-[#0a0714] font-semibold text-tx shadow-none hover:border-acc hover:bg-acc/12 hover:text-white hover:shadow-none px-[14px] py-[7px] text-[.8125rem]" [disabled]="page() <= 1" (click)="page.set(page() - 1)" aria-label="Previous page"><nd-icon name="back"/></button>
       <span class="pg-num">Page {{ page() }} / {{ pages() }}</span>
-      <button class="btn ghost sm" [disabled]="page() >= pages()" (click)="page.set(page() + 1)" aria-label="Next page"><nd-icon name="arrow"/></button>
+      <button class="btn ghost sm inline-flex cursor-pointer items-center justify-center gap-2 rounded-pill border border-transparent bg-[linear-gradient(135deg,#7c3aed,var(--acc-deep))] px-[18px] py-2.5 text-[.875rem] font-bold text-white shadow-[0_0_22px_rgba(139,92,246,.28)] transition-[transform,box-shadow,border-color,background-color,color] duration-[180ms] ease-[var(--ease)] hover:-translate-y-0.5 hover:shadow-[0_0_34px_rgba(139,92,246,.5)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none disabled:transform-none border-line bg-[#0a0714] font-semibold text-tx shadow-none hover:border-acc hover:bg-acc/12 hover:text-white hover:shadow-none px-[14px] py-[7px] text-[.8125rem]" [disabled]="page() >= pages()" (click)="page.set(page() + 1)" aria-label="Next page"><nd-icon name="arrow"/></button>
     </div>
   </div>`,
 })
