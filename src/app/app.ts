@@ -67,7 +67,7 @@ import { uiFeature, UiActions } from './state/ui.state';
         </label>
         <div class="ml-auto flex items-center gap-2">
           <button class="grid h-10 w-10 flex-none cursor-pointer place-items-center rounded-[12px] border border-line bg-white/3 text-tx transition-[border-color,background-color,color,transform] duration-200 ease-[var(--ease)] hover:border-acc/60 hover:bg-acc/12 hover:text-white active:scale-[.94] disabled:cursor-progress disabled:opacity-55" [class.spin]="busy()" (click)="refresh()" [disabled]="busy()" aria-label="Refresh data" matTooltip="Refresh data"><nd-icon name="refresh"/></button>
-          <a class="avatar transition-[box-shadow,transform] duration-200 ease-[var(--ease)] hover:-translate-y-px hover:shadow-[0_0_0_2px_rgba(139,92,246,.7)]" routerLink="/settings" matTooltip="Settings h-[2.35rem] w-[2.35rem]"><span aria-hidden="true">AS</span><span class="sr">Settings</span></a>
+          <a class="avatar inline-grid flex-none place-items-center overflow-hidden rounded-full bg-[linear-gradient(135deg,var(--acc),var(--acc-deep))] text-[.72em] font-extrabold uppercase tracking-[.02em] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,.14)] h-[2.35rem] w-[2.35rem] transition-[box-shadow,transform] duration-200 ease-[var(--ease)] hover:-translate-y-px hover:shadow-[0_0_0_2px_rgba(139,92,246,.7)]" routerLink="/settings" matTooltip="Settings"><span aria-hidden="true">AS</span><span class="sr">Settings</span></a>
         </div>
       </header>
       <span class="sr" role="status" aria-live="polite">{{ status() }}</span>

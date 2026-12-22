@@ -45,7 +45,7 @@ import { Avatar, ErrorBox, Icon, Pager, Skel } from '../core/ui';
             <tbody>
               @for (u of paged(); track u.id) {
                 <tr class="row cursor-pointer transition-[background-color] duration-[160ms] ease-[var(--ease)] hover:bg-acc/8 focus-visible:bg-acc/10 focus-visible:outline-2 focus-visible:outline-acc-2 focus-visible:-outline-offset-2" tabindex="0" [routerLink]="['/users', u.id]" (keydown.enter)="go(u.id)" (keydown.space)="go(u.id)">
-                  <td class="full"><div class="who flex min-w-0 items-center gap-[11px] [&>b]:block [&>b]:font-semibold [&>b]:leading-[1.25] [&>small]:block [&>small]:text-[.75rem] [&>small]:text-mut"><nd-avatar [src]="u.image" [name]="u.firstName + ' ' + u.lastName"/><div><b>{{ u.firstName }} {{ u.lastName }}</b><small>&#64;{{ u.username }}</small></div></div></td>
+                  <td class="full"><div class="who flex min-w-0 items-center gap-[11px] [&_b]:block [&_b]:font-semibold [&_b]:leading-[1.25] [&_small]:block [&_small]:text-[.75rem] [&_small]:text-mut"><nd-avatar [src]="u.image" [name]="u.firstName + ' ' + u.lastName"/><div><b>{{ u.firstName }} {{ u.lastName }}</b><small>&#64;{{ u.username }}</small></div></div></td>
                   <td class="hide-s">{{ u.email }}</td>
                   <td data-label="Location">{{ u.address.city }}, {{ u.address.stateCode }}</td>
                   <td data-label="Age">{{ u.age }}</td>

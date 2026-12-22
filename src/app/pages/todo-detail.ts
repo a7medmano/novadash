@@ -22,7 +22,7 @@ import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
           <div><dt>Owner</dt>
             <dd>
               @if (v.user) {
-                <a class="who flex min-w-0 items-center gap-[11px] [&>b]:block [&>b]:font-semibold [&>b]:leading-[1.25] [&>small]:block [&>small]:text-[.75rem] [&>small]:text-mut inline-flex text-acc-2" [routerLink]="['/users', v.user.id]">
+                <a class="who flex min-w-0 items-center gap-[11px] [&_b]:block [&_b]:font-semibold [&_b]:leading-[1.25] [&_small]:block [&_small]:text-[.75rem] [&_small]:text-mut inline-flex text-acc-2" [routerLink]="['/users', v.user.id]">
                   <nd-avatar [src]="v.user.image" [name]="v.user.firstName" size="1.7rem"/>{{ v.user.firstName }} {{ v.user.lastName }}
                 </a>
               } @else { User {{ v.todo.userId }} }

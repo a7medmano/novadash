@@ -38,7 +38,7 @@ import { completion, money, revenue, usd } from '../core/stats';
             <tbody>
               @for (c of v.top; track c.id) {
                 <tr class="row cursor-pointer transition-[background-color] duration-[160ms] ease-[var(--ease)] hover:bg-acc/8 focus-visible:bg-acc/10 focus-visible:outline-2 focus-visible:outline-acc-2 focus-visible:-outline-offset-2" tabindex="0" [routerLink]="['/users', c.userId]" (keydown.enter)="go(c.userId)">
-                  <td data-label="Customer" class="full"><div class="who flex min-w-0 items-center gap-[11px] [&>b]:block [&>b]:font-semibold [&>b]:leading-[1.25] [&>small]:block [&>small]:text-[.75rem] [&>small]:text-mut"><b>{{ c.name }}</b></div></td>
+                  <td data-label="Customer" class="full"><div class="who flex min-w-0 items-center gap-[11px] [&_b]:block [&_b]:font-semibold [&_b]:leading-[1.25] [&_small]:block [&_small]:text-[.75rem] [&_small]:text-mut"><b>{{ c.name }}</b></div></td>
                   <td data-label="Cart"><span class="mono [font-family:var(--mono)] text-[.8125rem] text-mut">#{{ c.id }}</span></td>
                   <td data-label="Items" class="num">{{ c.totalProducts }}</td>
                   <td class="num hide-s">{{ c.totalQuantity }}</td>

@@ -14,7 +14,7 @@ import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
     @else {
       @let v = q.state().data!; @let u = v.user;
       <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
-        <div class="who flex min-w-0 items-center gap-[11px] [&>b]:block [&>b]:font-semibold [&>b]:leading-[1.25] [&>small]:block [&>small]:text-[.75rem] [&>small]:text-mut flex-wrap items-start gap-4">
+        <div class="who flex min-w-0 items-center gap-[11px] [&_b]:block [&_b]:font-semibold [&_b]:leading-[1.25] [&_small]:block [&_small]:text-[.75rem] [&_small]:text-mut flex-wrap items-start gap-4">
           <nd-avatar [src]="u.image" [name]="u.firstName + ' ' + u.lastName" size="4.5rem"/>
           <div class="min-w-[14rem] flex-1">
             <h1 class="m-0!">{{ u.firstName }} {{ u.lastName }}</h1>

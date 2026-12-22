@@ -39,7 +39,7 @@ import { pretty } from '../core/stats';
 
     @if (q.state().error) { <nd-error [msg]="q.state().error!" (retry)="q.reload()"/> }
     @else if (q.state().loading) { <div class="cards grid2 grid grid-cols-2 gap-3 sm:gap-[var(--gap)] lg:grid-cols-3 2xl:grid-cols-4">@for (i of [1,2,3,4,5,6,7,8]; track i) { <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0"><nd-skel h="15rem"/></div> }</div> }
-    @else if (!rows().length) { <div class="card empty relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0 px-4 py-[36px] text-center text-[.875rem] text-mut [&>b]:mb-1.5 [&>b]:block [&>b]:text-[1rem] [&>b]:font-bold [&>b]:text-tx"><b>No matches</b>No product matches these filters.</div> }
+    @else if (!rows().length) { <div class="card empty relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0 px-4 py-[36px] text-center text-[.875rem] text-mut [&_b]:mb-1.5 [&_b]:block [&_b]:text-[1rem] [&_b]:font-bold [&_b]:text-tx"><b>No matches</b>No product matches these filters.</div> }
     @else {
       <div class="cards grid2 grid grid-cols-2 gap-3 sm:gap-[var(--gap)] lg:grid-cols-3 2xl:grid-cols-4">
         @for (p of paged(); track p.id) {
