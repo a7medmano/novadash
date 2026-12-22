@@ -8,13 +8,13 @@ import { pretty } from '../core/stats';
   imports: [RouterLink, Icon, Skel, ErrorBox, Avatar],
   template: `
   <main class="mx-auto flex w-full max-w-[1560px] animate-[rise_.34s_var(--ease)_both] flex-col gap-[var(--gap)] px-4 pt-[18px] pb-14 sm:px-6 sm:pt-[26px] sm:pb-16 lg:px-8 lg:pt-[30px] lg:pb-[72px]" id="content" tabindex="-1">
-    <a class="back" routerLink="/products"><nd-icon name="back"/>All products</a>
+    <a class="back inline-flex items-center gap-[7px] self-start px-0.5 py-1.5 text-[.875rem] font-semibold text-mut transition-[color,gap] duration-[180ms] ease-[var(--ease)] hover:gap-2.5 hover:text-white" routerLink="/products"><nd-icon name="back"/>All products</a>
     @if (q.state().error) { <nd-error msg="This product could not be loaded." (retry)="q.reload()"/> }
     @else if (q.state().loading || !q.state().data) { <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0"><nd-skel h="20rem"/></div> }
     @else {
       @let p = q.state().data!;
-      <div class="card hero relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
-        <div class="gal">
+      <div class="card hero relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0 grid grid-cols-1 gap-[22px] md:grid-cols-[minmax(0,.95fr)_minmax(0,1.05fr)] md:gap-7">
+        <div class="gal flex flex-col gap-2.5">
           <div class="big"><img [src]="p.images[sel()] ?? p.thumbnail" [alt]="p.title"/></div>
           <div class="thumbs" [style.display]="p.images.length > 1 ? null : 'none'">
             @for (im of p.images; track $index) {
@@ -34,7 +34,7 @@ import { pretty } from '../core/stats';
             <span class="stars inline-flex items-center gap-1 text-[.8125rem] font-bold tabular-nums text-warn"><nd-icon name="star"/>{{ p.rating }}</span>
           </div>
           <p class="prose">{{ p.description }}</p>
-          <dl class="dl">
+          <dl class="dl grid grid-cols-1 gap-x-6 gap-y-3.5 xs:grid-cols-2 xl:grid-cols-3">
             <div><dt>Brand</dt><dd>{{ p.brand ?? 'Not listed' }}</dd></div>
             <div><dt>SKU</dt><dd class="mono [font-family:var(--mono)] text-[.8125rem] text-mut">{{ p.sku }}</dd></div>
             <div><dt>Stock</dt><dd>{{ p.stock }} · {{ p.availabilityStatus }}</dd></div>

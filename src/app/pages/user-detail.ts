@@ -8,7 +8,7 @@ import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
   imports: [RouterLink, Icon, Skel, ErrorBox, Avatar],
   template: `
   <main class="mx-auto flex w-full max-w-[1560px] animate-[rise_.34s_var(--ease)_both] flex-col gap-[var(--gap)] px-4 pt-[18px] pb-14 sm:px-6 sm:pt-[26px] sm:pb-16 lg:px-8 lg:pt-[30px] lg:pb-[72px]" id="content" tabindex="-1">
-    <a class="back" routerLink="/users"><nd-icon name="back"/>All users</a>
+    <a class="back inline-flex items-center gap-[7px] self-start px-0.5 py-1.5 text-[.875rem] font-semibold text-mut transition-[color,gap] duration-[180ms] ease-[var(--ease)] hover:gap-2.5 hover:text-white" routerLink="/users"><nd-icon name="back"/>All users</a>
     @if (q.state().error) { <nd-error msg="This user could not be loaded." (retry)="q.reload()"/> }
     @else if (q.state().loading || !q.state().data) { <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0"><nd-skel h="11rem"/></div><div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0"><nd-skel h="9rem"/></div> }
     @else {
@@ -32,7 +32,7 @@ import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
       <div class="split2">
         <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
           <header><h2>Profile</h2><span class="tag b inline-flex items-center rounded-pill border border-acc/22 bg-acc/14 px-[9px] py-[2px] text-[.6875rem] font-semibold capitalize text-acc-2">NovaDash API</span></header>
-          <dl class="dl">
+          <dl class="dl grid grid-cols-1 gap-x-6 gap-y-3.5 xs:grid-cols-2 xl:grid-cols-3">
             <div><dt>Username</dt><dd>{{ u.username }}</dd></div>
             <div><dt>Age</dt><dd>{{ u.age }}</dd></div>
             <div><dt>Gender</dt><dd style="text-transform:capitalize">{{ u.gender }}</dd></div>
