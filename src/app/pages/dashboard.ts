@@ -90,9 +90,9 @@ import { money, pretty, audienceByAge, catalogByPrice } from '../core/stats';
         </div>
         <div class="card fill relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0 flex flex-col">
           <header><h2>Top rated products</h2><a class="btn ghost sm inline-flex cursor-pointer items-center justify-center gap-2 rounded-pill border border-transparent bg-[linear-gradient(135deg,#7c3aed,var(--acc-deep))] px-[18px] py-2.5 text-[.875rem] font-bold text-white shadow-[0_0_22px_rgba(139,92,246,.28)] transition-[transform,box-shadow,border-color,background-color,color] duration-[180ms] ease-[var(--ease)] hover:-translate-y-0.5 hover:shadow-[0_0_34px_rgba(139,92,246,.5)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none disabled:transform-none border-line bg-[#0a0714] font-semibold text-tx shadow-none hover:border-acc hover:bg-acc/12 hover:text-white hover:shadow-none px-[14px] py-[7px] text-[.8125rem]" routerLink="/products">View all<nd-icon name="arrow"/></a></header>
-          <div class="list">
+          <div class="list flex flex-col gap-2">
             @for (p of v.best; track p.id) {
-              <a class="li" [routerLink]="['/products', p.id]">
+              <a class="li flex items-start gap-3 rounded-md border border-line-2 bg-white/[.025] p-3 transition-[border-color,background-color,transform] duration-[180ms] ease-[var(--ease)] hover:border-acc/50 hover:bg-acc/8 hover:translate-x-0.5" [routerLink]="['/products', p.id]">
                 <span class="pthumb"><img [src]="p.thumbnail" alt="" loading="lazy"/></span>
                 <div style="flex:1;min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ p.title }}</b><p>{{ p.prettyCat }}</p></div>
                 <span class="stars"><nd-icon name="star"/>{{ p.rating }}</span>

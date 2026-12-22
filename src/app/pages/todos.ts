@@ -17,7 +17,7 @@ import { ErrorBox, Icon, Pager, Skel } from '../core/ui';
       </div>
     </header>
 
-    <div class="tools">
+    <div class="tools flex flex-wrap items-center gap-2.5">
       <label class="flex min-w-0 flex-[1_1_100%] max-w-none max-sm:col-span-full sm:flex-[1_1_18rem] sm:max-w-96 items-center gap-[9px] rounded-[12px] border border-line bg-white/4 px-3 py-[9px] text-mut transition-[border-color,background-color,box-shadow] duration-200 ease-[var(--ease)] hover:border-white/24 focus-within:border-acc focus-within:bg-acc/8 focus-within:shadow-[0_0_0_3px_rgba(139,92,246,.16)]">
         <nd-icon name="search"/>
         <input class="min-w-0 flex-1 border-0 bg-transparent text-[.9375rem] text-fg outline-none placeholder:text-[#7c7c88] [&::-webkit-search-cancel-button]:appearance-none" type="search" placeholder="Search tasks..." [value]="term()" (input)="onTerm($any($event.target).value)" aria-label="Search todos"/>
@@ -29,18 +29,18 @@ import { ErrorBox, Icon, Pager, Skel } from '../core/ui';
 
     <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
       @if (q.state().error) { <nd-error [msg]="q.state().error!" (retry)="q.reload()"/> }
-      @else if (q.state().loading) { <div class="list">@for (i of [1,2,3,4,5,6,7,8]; track i) { <nd-skel h="3.4rem"/> }</div> }
+      @else if (q.state().loading) { <div class="list flex flex-col gap-2">@for (i of [1,2,3,4,5,6,7,8]; track i) { <nd-skel h="3.4rem"/> }</div> }
       @else if (!rows().length) { <div class="empty"><b>No matches</b>No todo matches this filter.</div> }
       @else {
-        <div class="list">
+        <div class="list flex flex-col gap-2">
           @for (t of paged(); track t.id) {
-            <a class="li" [routerLink]="['/todos', t.id]">
+            <a class="li flex items-start gap-3 rounded-md border border-line-2 bg-white/[.025] p-3 transition-[border-color,background-color,transform] duration-[180ms] ease-[var(--ease)] hover:border-acc/50 hover:bg-acc/8 hover:translate-x-0.5" [routerLink]="['/todos', t.id]">
               <span class="chk" [class.done]="t.completed" aria-hidden="true">@if (t.completed) { <nd-icon name="check"/> }</span>
               <span style="flex:1;min-width:0">
                 <span [class.done-t]="t.completed" style="font-size:.9375rem">{{ t.todo }}</span>
                 <span class="meta" style="margin-top:4px"><span>{{ names().get(t.userId) ?? 'User ' + t.userId }}</span></span>
               </span>
-              <span class="tag hide-s" [class.g]="t.completed" [class.a]="!t.completed">{{ t.completed ? 'Done' : 'Open' }}</span>
+              <span class="tag hide-s inline-flex items-center rounded-pill border border-acc/22 bg-acc/14 px-[9px] py-[2px] text-[.6875rem] font-semibold capitalize text-acc-2" [class.g]="t.completed" [class.a]="!t.completed">{{ t.completed ? 'Done' : 'Open' }}</span>
             </a>
           }
         </div>

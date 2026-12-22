@@ -17,7 +17,7 @@ import { Avatar, ErrorBox, Icon, Pager, Skel } from '../core/ui';
       </div>
     </header>
 
-    <div class="tools">
+    <div class="tools flex flex-wrap items-center gap-2.5">
       <label class="flex min-w-0 flex-[1_1_100%] max-w-none max-sm:col-span-full sm:flex-[1_1_18rem] sm:max-w-96 items-center gap-[9px] rounded-[12px] border border-line bg-white/4 px-3 py-[9px] text-mut transition-[border-color,background-color,box-shadow] duration-200 ease-[var(--ease)] hover:border-white/24 focus-within:border-acc focus-within:bg-acc/8 focus-within:shadow-[0_0_0_3px_rgba(139,92,246,.16)]">
         <nd-icon name="search"/>
         <input class="min-w-0 flex-1 border-0 bg-transparent text-[.9375rem] text-fg outline-none placeholder:text-[#7c7c88] [&::-webkit-search-cancel-button]:appearance-none" type="search" placeholder="Search name, email, city..." [value]="term()" (input)="onTerm($any($event.target).value)" aria-label="Search users"/>
@@ -36,7 +36,7 @@ import { Avatar, ErrorBox, Icon, Pager, Skel } from '../core/ui';
 
     <div class="card tw-card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0 max-sm:rounded-none max-sm:border-0 max-sm:bg-transparent max-sm:p-0">
       @if (q.state().error) { <nd-error [msg]="q.state().error!" (retry)="q.reload()"/> }
-      @else if (q.state().loading) { <div class="list">@for (i of [1,2,3,4,5,6]; track i) { <nd-skel h="3.2rem"/> }</div> }
+      @else if (q.state().loading) { <div class="list flex flex-col gap-2">@for (i of [1,2,3,4,5,6]; track i) { <nd-skel h="3.2rem"/> }</div> }
       @else if (!rows().length) { <div class="empty"><b>No matches</b>Nothing here matches "{{ term() }}". Try a shorter search or clear the filters.</div> }
       @else {
         <div class="tw">

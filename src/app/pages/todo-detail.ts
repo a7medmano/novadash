@@ -14,7 +14,7 @@ import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
     @else {
       @let v = q.state().data!;
       <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
-        <span class="tag" [class.g]="v.todo.completed" [class.a]="!v.todo.completed">{{ v.todo.completed ? 'Done' : 'Open' }}</span>
+        <span class="tag inline-flex items-center rounded-pill border border-acc/22 bg-acc/14 px-[9px] py-[2px] text-[.6875rem] font-semibold capitalize text-acc-2" [class.g]="v.todo.completed" [class.a]="!v.todo.completed">{{ v.todo.completed ? 'Done' : 'Open' }}</span>
         <h1 style="margin:12px 0 20px;max-width:30ch" [class.done-t]="v.todo.completed">{{ v.todo.todo }}</h1>
         <dl class="dl">
           <div><dt>Todo ID</dt><dd class="mono">#{{ v.todo.id }}</dd></div>

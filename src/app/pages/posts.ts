@@ -19,7 +19,7 @@ import { count, top } from '../core/stats';
       </div>
     </header>
 
-    <div class="tools">
+    <div class="tools flex flex-wrap items-center gap-2.5">
       <label class="flex min-w-0 flex-[1_1_100%] max-w-none max-sm:col-span-full sm:flex-[1_1_18rem] sm:max-w-96 items-center gap-[9px] rounded-[12px] border border-line bg-white/4 px-3 py-[9px] text-mut transition-[border-color,background-color,box-shadow] duration-200 ease-[var(--ease)] hover:border-white/24 focus-within:border-acc focus-within:bg-acc/8 focus-within:shadow-[0_0_0_3px_rgba(139,92,246,.16)]">
         <nd-icon name="search"/>
         <input class="min-w-0 flex-1 border-0 bg-transparent text-[.9375rem] text-fg outline-none placeholder:text-[#7c7c88] [&::-webkit-search-cancel-button]:appearance-none" type="search" placeholder="Search title or body..." [value]="term()" (input)="onTerm($any($event.target).value)" aria-label="Search posts"/>
@@ -44,7 +44,7 @@ import { count, top } from '../core/stats';
       <div class="cards">
         @for (p of paged(); track p.id) {
           <a class="card pcard relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0 transition-[border-color,transform,background-color] duration-[220ms] ease-[var(--ease)] hover:border-acc/55 hover:bg-card-hi hover:-translate-y-[3px] active:-translate-y-px" [routerLink]="['/posts', p.id]">
-            <div class="tags">@for (t of p.tags; track t) { <span class="tag">{{ t }}</span> }</div>
+            <div class="tags flex flex-wrap gap-1.5">@for (t of p.tags; track t) { <span class="tag inline-flex items-center rounded-pill border border-acc/22 bg-acc/14 px-[9px] py-[2px] text-[.6875rem] font-semibold capitalize text-acc-2">{{ t }}</span> }</div>
             <h3>{{ p.title }}</h3>
             <p>{{ p.body }}</p>
             <div class="meta" style="margin-top:auto;padding-top:10px">
