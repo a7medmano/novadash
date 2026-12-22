@@ -31,7 +31,7 @@ import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
       <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
         <header><h2>Comments</h2><span class="tag b inline-flex items-center rounded-pill border border-acc/22 bg-acc/14 px-[9px] py-[2px] text-[.6875rem] font-semibold capitalize text-acc-2">NovaDash API</span></header>
         @if (!v.comments.length) {
-          <div class="empty"><b>No comments</b>Nobody has commented on this post yet.</div>
+          <div class="empty px-4 py-[36px] text-center text-[.875rem] text-mut [&_b]:mb-1.5 [&_b]:block [&_b]:text-[1rem] [&_b]:font-bold [&_b]:text-tx"><b>No comments</b>Nobody has commented on this post yet.</div>
         }
         <div class="list flex flex-col gap-2">
           @for (c of v.comments; track c.id) {

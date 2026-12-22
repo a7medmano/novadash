@@ -45,7 +45,7 @@ import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
         </div>
         <div class="card fill relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0 flex flex-col">
           <header><h2>Todos</h2><span class="chip g mt-[7px] inline-flex items-center gap-[5px] whitespace-nowrap rounded-pill border border-line-2 bg-white/5 px-2 py-[2px] text-[.6875rem] font-semibold text-mut m-0!">{{ doneCount() }}/{{ v.todos.length }} done</span></header>
-          @if (!v.todos.length) { <div class="empty"><b>No todos</b>This person has no tasks on record.</div> }
+          @if (!v.todos.length) { <div class="empty px-4 py-[36px] text-center text-[.875rem] text-mut [&_b]:mb-1.5 [&_b]:block [&_b]:text-[1rem] [&_b]:font-bold [&_b]:text-tx"><b>No todos</b>This person has no tasks on record.</div> }
           <div class="list flex flex-col gap-2">
             @for (t of v.todos; track t.id) {
               <a class="li flex items-start gap-3 rounded-md border border-line-2 bg-white/[.025] p-3 transition-[border-color,background-color,transform] duration-[180ms] ease-[var(--ease)] hover:border-acc/50 hover:bg-acc/8 hover:translate-x-0.5" [routerLink]="['/todos', t.id]"><span class="chk" [class.done]="t.completed" aria-hidden="true">@if (t.completed) { <nd-icon name="check"/> }</span><span [class.done-t]="t.completed">{{ t.todo }}</span></a>
@@ -56,7 +56,7 @@ import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
 
       <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
         <header><h2>Posts</h2><span class="sub">{{ v.posts.length }} written</span></header>
-        @if (!v.posts.length) { <div class="empty"><b>No posts</b>This person has not published anything.</div> }
+        @if (!v.posts.length) { <div class="empty px-4 py-[36px] text-center text-[.875rem] text-mut [&_b]:mb-1.5 [&_b]:block [&_b]:text-[1rem] [&_b]:font-bold [&_b]:text-tx"><b>No posts</b>This person has not published anything.</div> }
         <div class="list flex flex-col gap-2">
           @for (p of v.posts; track p.id) {
             <a class="li flex items-start gap-3 rounded-md border border-line-2 bg-white/[.025] p-3 transition-[border-color,background-color,transform] duration-[180ms] ease-[var(--ease)] hover:border-acc/50 hover:bg-acc/8 hover:translate-x-0.5" [routerLink]="['/posts', p.id]"><div><b>{{ p.title }}</b><p>{{ p.body }}</p></div></a>

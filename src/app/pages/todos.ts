@@ -30,7 +30,7 @@ import { ErrorBox, Icon, Pager, Skel } from '../core/ui';
     <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
       @if (q.state().error) { <nd-error [msg]="q.state().error!" (retry)="q.reload()"/> }
       @else if (q.state().loading) { <div class="list flex flex-col gap-2">@for (i of [1,2,3,4,5,6,7,8]; track i) { <nd-skel h="3.4rem"/> }</div> }
-      @else if (!rows().length) { <div class="empty"><b>No matches</b>No todo matches this filter.</div> }
+      @else if (!rows().length) { <div class="empty px-4 py-[36px] text-center text-[.875rem] text-mut [&_b]:mb-1.5 [&_b]:block [&_b]:text-[1rem] [&_b]:font-bold [&_b]:text-tx"><b>No matches</b>No todo matches this filter.</div> }
       @else {
         <div class="list flex flex-col gap-2">
           @for (t of paged(); track t.id) {

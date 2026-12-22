@@ -47,7 +47,7 @@ import { pretty } from '../core/stats';
 
       <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
         <header><h2>Reviews</h2><span class="sub">{{ p.reviews.length }} on record</span></header>
-        @if (!p.reviews.length) { <div class="empty"><b>No reviews</b>Nobody has reviewed this product yet.</div> }
+        @if (!p.reviews.length) { <div class="empty px-4 py-[36px] text-center text-[.875rem] text-mut [&_b]:mb-1.5 [&_b]:block [&_b]:text-[1rem] [&_b]:font-bold [&_b]:text-tx"><b>No reviews</b>Nobody has reviewed this product yet.</div> }
         <div class="list flex flex-col gap-2">
           @for (r of p.reviews; track $index) {
             <div class="li flex items-start gap-3 rounded-md border border-line-2 bg-white/[.025] p-3 transition-[border-color,background-color,transform] duration-[180ms] ease-[var(--ease)]">
