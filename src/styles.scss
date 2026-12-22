@@ -79,13 +79,6 @@ h3{font-size:var(--fs-h3);font-weight:700;letter-spacing:-.01em}
 
 /* ============================================================ cards */
 
-.grid{display:grid;gap:var(--gap);min-width:0}
-.g3{grid-template-columns:1fr}
-.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
-.split{display:grid;gap:var(--gap);grid-template-columns:1fr}
-.split2{display:grid;gap:var(--gap);grid-template-columns:1fr}
-@media (min-width: t.$bp-sm){ .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))} }
-@media (min-width: t.$bp-lg){ .split{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)} .split2{grid-template-columns:repeat(2,minmax(0,1fr))} }
 
 /* stat tiles */
 .sico{

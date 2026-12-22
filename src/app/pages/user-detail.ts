@@ -29,7 +29,7 @@ import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
         </div>
       </div>
 
-      <div class="split2">
+      <div class="split2 grid grid-cols-1 gap-[var(--gap)] lg:grid-cols-2">
         <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
           <header><h2>Profile</h2><span class="tag b inline-flex items-center rounded-pill border border-acc/22 bg-acc/14 px-[9px] py-[2px] text-[.6875rem] font-semibold capitalize text-acc-2">NovaDash API</span></header>
           <dl class="dl grid grid-cols-1 gap-x-6 gap-y-3.5 xs:grid-cols-2 xl:grid-cols-3">

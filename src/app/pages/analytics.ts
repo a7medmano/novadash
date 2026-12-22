@@ -19,10 +19,10 @@ import { ageBands, catalogByPrice, audienceByAge, pretty, top, usersByState } fr
 
     @if (q.state().error) { <nd-error [msg]="q.state().error!" (retry)="q.reload()"/> }
     @else if (q.state().loading || !d()) {
-      <div class="split2">@for (i of [1,2,3,4,5,6]; track i) { <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0"><nd-skel h="13rem"/></div> }</div>
+      <div class="split2 grid grid-cols-1 gap-[var(--gap)] lg:grid-cols-2">@for (i of [1,2,3,4,5,6]; track i) { <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0"><nd-skel h="13rem"/></div> }</div>
     } @else {
       @let v = d()!;
-      <div class="split2">
+      <div class="split2 grid grid-cols-1 gap-[var(--gap)] lg:grid-cols-2">
         <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
           <header><h2>Users and posts by age</h2></header>
           <nd-line-chart [labels]="v.age.labels" [series]="v.ageSeries" label="Users and posts by age band"/>

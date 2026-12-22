@@ -24,10 +24,10 @@ Web app
 - Sass: `src/styles.scss` compiles to the app stylesheet, with every colour, radius, spacing, type size and breakpoint named in `src/styles/_tokens.scss`, plus a Material theme in `src/material-theme.scss`
 
 API
-- ASP.NET Core 11 (minimal APIs, Swagger UI)
+- ASP.NET Core 11 (minimal APIs)
 - EF Core 11 with Npgsql, migrations checked in
 - PostgreSQL 18
-- No API test project yet: the endpoints are exercised through Swagger, and the web app's end-to-end suite mocks the API
+- No API test project yet: the endpoints are exercised directly against a running instance, and the web app's end-to-end suite mocks the API
 
 Tooling
 - Jasmine 7 and Karma 6 for unit tests, run in headless Chrome
@@ -45,7 +45,7 @@ src/                     Angular app
 api/
   Dockerfile             multi-stage build for Render
   NovaDash.Api/
-    Program.cs           host, CORS, Swagger, endpoint mapping
+    Program.cs           host, CORS, endpoint mapping
     Domain/              EF entities
     Contracts/           response DTOs and mapping
     Endpoints/           users, posts, todos, products, carts, stats
@@ -74,7 +74,7 @@ export NOVADASH_SCHEMA=novadash
 dotnet run
 ```
 
-It listens on `$PORT` (8080 by default), applies migrations, seeds an empty database and serves Swagger UI at `/swagger`.
+It listens on `$PORT` (8080 by default), applies migrations and seeds an empty database on first run.
 
 ## The API
 
