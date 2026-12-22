@@ -1,0 +1,63 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi;
+using NovaDash.Api.Data;
+using NovaDash.Api.Endpoints;
+using NovaDash.Api.Infrastructure;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Render routes traffic to $PORT; everywhere else 8080.
+var port = Environment.GetEnvironmentVariable("PORT") ?? "8080";
+builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+
+var connectionString = Database.ConnectionString(builder.Configuration);
+builder.Services.AddDbContext<NovaDashDbContext>(options =>
+    options.UseNpgsql(connectionString, npgsql =>
+    {
+        npgsql.MigrationsHistoryTable("__ef_migrations_history", Database.Schema);
+        npgsql.EnableRetryOnFailure();
+    }));
+
+var origins = (Environment.GetEnvironmentVariable("CORS_ORIGINS")
+               ?? "https://novadash-ng.vercel.app,http://localhost:4200,http://localhost:4310")
+    .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
+    policy.WithOrigins(origins).AllowAnyHeader().AllowAnyMethod()));
+
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "NovaDash API",
+        Version = "v1",
+        Description = "Read API for the NovaDash analytics dashboard: users, posts, todos, products and carts, plus the aggregated figures the dashboard shows. ASP.NET Core 11 on PostgreSQL through EF Core.",
+    });
+    options.SupportNonNullableReferenceTypes();
+});
+
+var app = builder.Build();
+
+app.UseCors();
+app.UseSwagger();
+app.UseSwaggerUI(options =>
+{
+    options.SwaggerEndpoint("/swagger/v1/swagger.json", "NovaDash API v1");
+    options.DocumentTitle = "NovaDash API";
+});
+
+app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
+app.MapGet("/api/health", () => Results.Ok(new { status = "ok", schema = Database.Schema }))
+    .WithTags("Health")
+    .WithSummary("Liveness probe");
+
+app.MapUsersEndpoints();
+app.MapPostsEndpoints();
+app.MapTodosEndpoints();
+app.MapProductsEndpoints();
+app.MapCartsEndpoints();
+app.MapStatsEndpoints();
+
+await Database.BootstrapAsync(app.Services, app.Logger);
+
+app.Run();
