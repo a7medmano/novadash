@@ -10,12 +10,12 @@ import { count, top } from '../core/stats';
 @Component({
   imports: [MatFormField, MatSelect, MatOption, RouterLink, Icon, Skel, ErrorBox, Pager],
   template: `
-  <main class="page" id="content" tabindex="-1">
-    <header class="head">
+  <main class="mx-auto flex w-full max-w-[1560px] animate-[rise_.34s_var(--ease)_both] flex-col gap-[var(--gap)] px-4 pt-[18px] pb-14 sm:px-6 sm:pt-[26px] sm:pb-16 lg:px-8 lg:pt-[30px] lg:pb-[72px]" id="content" tabindex="-1">
+    <header class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <span class="kicker">Content</span>
+        <span class="inline-flex items-center gap-2 text-[var(--fs-xs)] font-bold uppercase tracking-[.2em] text-acc-2 before:h-px before:w-4 before:bg-acc before:opacity-90 before:content-['']">Content</span>
         <h1>Posts</h1>
-        <p class="lede">{{ total() }} posts from the NovaDash API, with their tags, views and reactions. Filter by tag or sort by what got read.</p>
+        <p class="mt-2.5 max-w-[60ch] text-[var(--fs-body)] text-mut">{{ total() }} posts from the NovaDash API, with their tags, views and reactions. Filter by tag or sort by what got read.</p>
       </div>
     </header>
 
