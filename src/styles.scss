@@ -58,6 +58,8 @@ body::after{
    src/app/app.ts. What stays here is state the markup toggles. */
 .side-open{transform:none;box-shadow:24px 0 60px rgba(0,0,0,.6)}
 .spin .ico{animation:spin .9s linear infinite}
+.burger{display:grid}
+@media (min-width: t.$bp-lg){ .burger{display:none} }
 @media (min-width: t.$bp-lg){ .side-open{box-shadow:none} }
 .nav a .ico{opacity:.9}
 .nav a[data-active=true] .ico{opacity:1}
