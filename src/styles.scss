@@ -112,7 +112,6 @@ h3{font-size:var(--fs-h3);font-weight:700;letter-spacing:-.01em}
 .chart .axis.hi{fill:var(--tx);font-weight:700}
 .chart .dot{stroke:#000;stroke-width:1.6;transition:r .15s var(--ease)}
 .chart .dot:hover{r:5.4}
-.lg{display:flex;gap:14px;flex-wrap:wrap;color:var(--mut);font-size:.8125rem;font-weight:600}
 .lg span{display:inline-flex;align-items:center;gap:6px}
 .lg i{width:8px;height:8px;border-radius:3px;flex:none}
 
@@ -121,14 +120,12 @@ h3{font-size:var(--fs-h3);font-weight:700;letter-spacing:-.01em}
 .donut{width:150px;height:150px;flex:none}
 .donut-n{fill:var(--fg);font-size:22px;font-weight:800;font-family:var(--font);letter-spacing:-.02em}
 .donut-s{fill:var(--mut);font-size:8.5px;font-family:var(--font);letter-spacing:.14em;text-transform:uppercase;font-weight:600}
-.legend{list-style:none;display:flex;flex-direction:column;gap:9px;flex:1;min-width:0;width:100%}
 .legend li{display:grid;grid-template-columns:10px minmax(0,1fr) auto auto;align-items:center;gap:10px;font-size:.8125rem}
 .legend i{width:8px;height:8px;border-radius:3px}
 .legend .nm{color:var(--mut);text-transform:capitalize;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .legend b{font-variant-numeric:tabular-nums;font-weight:700;font-size:.8125rem}
 .legend .pc{color:#8a8a96;font-size:.6875rem;font-variant-numeric:tabular-nums;min-width:30px;text-align:right}
 
-.hbars{list-style:none;display:flex;flex-direction:column;gap:11px}
 .hbars li{display:grid;grid-template-columns:minmax(0,6.2rem) minmax(0,1fr) 2.2rem;gap:10px;align-items:center;font-size:.8125rem}
 .hb-n{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hbars b{text-align:right;font-variant-numeric:tabular-nums;font-size:.8125rem}

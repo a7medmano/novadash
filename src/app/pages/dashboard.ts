@@ -53,7 +53,7 @@ import { money, pretty, audienceByAge, catalogByPrice } from '../core/stats';
               <mat-button-toggle value="cat">Catalog</mat-button-toggle>
             </mat-button-toggle-group>
           </header>
-          <div class="lg" style="margin-bottom:14px">
+          <div class="lg flex flex-wrap gap-3.5 text-[.8125rem] font-semibold text-mut" style="margin-bottom:14px">
             <span><i [style.background]="series().s[0].color"></i>{{ series().s[0].name }}</span>
             <span><i [style.background]="series().s[1].color"></i>{{ series().s[1].name }}</span>
           </div>

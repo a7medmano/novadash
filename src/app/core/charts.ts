@@ -79,7 +79,7 @@ export class LineChart {
   template: `
   <div class="donut-wrap">
     <nd-echart class="donut" [option]="option()" [label]="label()"/>
-    <ul class="legend">
+    <ul class="legend flex w-full min-w-0 flex-1 list-none flex-col gap-[9px]">
       @for (a of arcs(); track a.name) {
         <li><i [style.background]="a.color"></i><span class="nm" [attr.title]="a.name">{{ a.name }}</span><b>{{ a.value }}</b><span class="pc">{{ a.share }}%</span></li>
       }
@@ -100,7 +100,7 @@ export class Donut {
 @Component({
   selector: 'nd-bars',
   template: `
-  <ul class="hbars">
+  <ul class="hbars flex list-none flex-col gap-[11px]">
     @for (r of rows(); track r.name) {
       <li><span class="hb-n" [attr.title]="r.name">{{ r.name }}</span><span class="hb-t"><i [style.width.%]="r.pct"></i></span><b>{{ r.value }}</b></li>
     }
