@@ -38,14 +38,14 @@ export class Icon { name = input.required<string>(); d = computed(() => PATHS[th
 @Component({
   selector: 'nd-skel',
   template: ``,
-  host: { class: 'skel', '[style.height]': 'h()', '[style.width]': 'w()', role: 'status', 'aria-label': 'Loading' },
+  host: { class: 'skel block rounded-sm bg-[linear-gradient(90deg,rgba(255,255,255,.045),rgba(255,255,255,.1),rgba(255,255,255,.045))] bg-[length:200%_100%] animate-[sh_1.4s_infinite_linear]', '[style.height]': 'h()', '[style.width]': 'w()', role: 'status', 'aria-label': 'Loading' },
 })
 export class Skel { h = input('1rem'); w = input('100%'); }
 
 @Component({
   selector: 'nd-error',
   template: `
-  <div class="errbox" role="alert">
+  <div class="errbox flex flex-col items-start gap-2.5 rounded-lg border border-[rgba(251,113,133,.32)] bg-[rgba(251,113,133,.07)] p-[18px]" role="alert">
     <b>That data did not load</b>
     <span>{{ msg() }}</span>
     <button class="btn ghost sm inline-flex cursor-pointer items-center justify-center gap-2 rounded-pill border border-transparent bg-[linear-gradient(135deg,#7c3aed,var(--acc-deep))] px-[18px] py-2.5 text-[.875rem] font-bold text-white shadow-[0_0_22px_rgba(139,92,246,.28)] transition-[transform,box-shadow,border-color,background-color,color] duration-[180ms] ease-[var(--ease)] hover:-translate-y-0.5 hover:shadow-[0_0_34px_rgba(139,92,246,.5)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none disabled:transform-none border-line bg-[#0a0714] font-semibold text-tx shadow-none hover:border-acc hover:bg-acc/12 hover:text-white hover:shadow-none px-[14px] py-[7px] text-[.8125rem]" (click)="retry.emit()"><nd-icon name="refresh"/>Try again</button>
@@ -57,7 +57,7 @@ export class ErrorBox { msg = input('Could not reach the API.'); retry = output<
 @Component({
   selector: 'nd-avatar',
   template: `@if (show()) { <img [src]="src()" [alt]="name()" loading="lazy" (error)="failed.set(true)"> } @else { <span aria-hidden="true">{{ initials() }}</span> }`,
-  host: { class: 'avatar', '[style.width]': 'size()', '[style.height]': 'size()', '[attr.role]': "'img'", '[attr.aria-label]': 'name()' },
+  host: { class: 'avatar inline-grid flex-none place-items-center overflow-hidden rounded-full bg-[linear-gradient(135deg,var(--acc),var(--acc-deep))] text-[.72em] font-extrabold uppercase tracking-[.02em] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,.14)]', '[style.width]': 'size()', '[style.height]': 'size()', '[attr.role]': "'img'", '[attr.aria-label]': 'name()' },
 })
 export class Avatar {
   src = input<string>(''); name = input(''); size = input('2.4rem');
@@ -70,9 +70,9 @@ export class Avatar {
   selector: 'nd-pager',
   imports: [Icon],
   template: `
-  <div class="pager">
-    <span class="pg-info">{{ from() }}-{{ to() }} of {{ total() }}</span>
-    <div class="pg-btns">
+  <div class="pager mt-4 flex flex-wrap items-center justify-between gap-3 text-[.8125rem] text-mut">
+    <span class="pg-info tabular-nums">{{ from() }}-{{ to() }} of {{ total() }}</span>
+    <div class="pg-btns flex items-center gap-2">
       <button class="btn ghost sm inline-flex cursor-pointer items-center justify-center gap-2 rounded-pill border border-transparent bg-[linear-gradient(135deg,#7c3aed,var(--acc-deep))] px-[18px] py-2.5 text-[.875rem] font-bold text-white shadow-[0_0_22px_rgba(139,92,246,.28)] transition-[transform,box-shadow,border-color,background-color,color] duration-[180ms] ease-[var(--ease)] hover:-translate-y-0.5 hover:shadow-[0_0_34px_rgba(139,92,246,.5)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none disabled:transform-none border-line bg-[#0a0714] font-semibold text-tx shadow-none hover:border-acc hover:bg-acc/12 hover:text-white hover:shadow-none px-[14px] py-[7px] text-[.8125rem]" [disabled]="page() <= 1" (click)="page.set(page() - 1)" aria-label="Previous page"><nd-icon name="back"/></button>
       <span class="pg-num">Page {{ page() }} / {{ pages() }}</span>
       <button class="btn ghost sm inline-flex cursor-pointer items-center justify-center gap-2 rounded-pill border border-transparent bg-[linear-gradient(135deg,#7c3aed,var(--acc-deep))] px-[18px] py-2.5 text-[.875rem] font-bold text-white shadow-[0_0_22px_rgba(139,92,246,.28)] transition-[transform,box-shadow,border-color,background-color,color] duration-[180ms] ease-[var(--ease)] hover:-translate-y-0.5 hover:shadow-[0_0_34px_rgba(139,92,246,.5)] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none disabled:transform-none border-line bg-[#0a0714] font-semibold text-tx shadow-none hover:border-acc hover:bg-acc/12 hover:text-white hover:shadow-none px-[14px] py-[7px] text-[.8125rem]" [disabled]="page() >= pages()" (click)="page.set(page() + 1)" aria-label="Next page"><nd-icon name="arrow"/></button>

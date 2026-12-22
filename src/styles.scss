@@ -240,16 +240,7 @@ tbody tr:last-child td{border-bottom:0}
 .prose{color:#c8c8d2;line-height:1.75;font-size:.9375rem}
 
 /* ============================================================ states */
-.skel{
-  display:block;border-radius:t.$r-sm;
-  background:linear-gradient(90deg,rgba(255,255,255,.045),rgba(255,255,255,.1),rgba(255,255,255,.045));
-  background-size:200% 100%;animation:sh 1.4s infinite linear;
-}
 @keyframes sh{to{background-position:-200% 0}}
-.errbox{
-  display:flex;flex-direction:column;gap:10px;align-items:flex-start;padding:18px;
-  border-radius:var(--r-lg);border:1px solid rgba(251,113,133,.32);background:rgba(251,113,133,.07);
-}
 .errbox b{font-weight:700}
 .errbox span{color:var(--mut);font-size:.875rem}
 .empty b{display:block;color:var(--tx);font-size:1rem;margin-bottom:6px;font-weight:700}
@@ -283,16 +274,7 @@ tbody tr:last-child td{border-bottom:0}
 }
 
 /* ============================================================ avatar + pager */
-.avatar{
-  display:inline-grid;place-items:center;flex:none;border-radius:50%;overflow:hidden;
-  background:linear-gradient(135deg,t.$acc,t.$acc-deep);color:#fff;
-  font-weight:800;font-size:.72em;letter-spacing:.02em;text-transform:uppercase;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);
-}
 .avatar img{width:100%;height:100%;object-fit:cover;background:#151519}
-.pager{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;color:var(--mut);font-size:.8125rem}
-.pg-info{font-variant-numeric:tabular-nums}
-.pg-btns{display:flex;align-items:center;gap:8px}
 .pg-btns .btn.sm{padding:7px 11px}
 .pg-btns .btn .ico{width:.95rem;height:.95rem}
 .pg-num{font-variant-numeric:tabular-nums;min-width:5.5rem;text-align:center}
