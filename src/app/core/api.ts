@@ -1,7 +1,7 @@
 import { Injectable, Signal, computed, inject, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { HttpClient } from '@angular/common/http';
-import { Observable, catchError, map, of, shareReplay, startWith, switchMap, tap } from 'rxjs';
+import { Observable, catchError, forkJoin, map, of, shareReplay, startWith, switchMap, tap } from 'rxjs';
 
 export interface State<T> { loading: boolean; error?: string; data?: T; }
 
@@ -44,10 +44,23 @@ export interface Product {
 }
 export interface Cart { id: number; total: number; discountedTotal: number; userId: number; totalProducts: number; totalQuantity: number; products: { id: number; title: string; price: number; quantity: number; total: number; discountedTotal: number; thumbnail: string }[]; }
 export interface Comment { id: number; postId: number; name: string; email: string; body: string; }
-export interface JpTodo { id: number; userId: number; title: string; completed: boolean; }
+export interface Paged<T> { items: T[]; page: number; pageSize: number; total: number; totalPages: number; }
 
-const DJ = 'https://dummyjson.com';
-const JP = 'https://jsonplaceholder.typicode.com';
+export interface NameCount { name: string; value: number; }
+export interface ProductCard { id: number; title: string; category: string; rating: number; price: number; thumbnail: string; }
+export interface TimelinePoint { date: string; users: number; posts: number; carts: number; revenue: number; }
+
+/** Everything the dashboard shows, aggregated by the API. */
+export interface DashboardStats {
+  users: number; states: number; posts: number; comments: number; products: number; categories: number;
+  reviews: number; averageRating: number; todos: number; todosCompleted: number; todoCompletionPercent: number;
+  carts: number; revenue: number; grossRevenue: number; averageCartValue: number; unitsSold: number;
+  topCategories: NameCount[]; usersByState: NameCount[]; topRatedProducts: ProductCard[]; timeline: TimelinePoint[];
+}
+
+/** The NovaDash API: ASP.NET Core 11, EF Core and PostgreSQL. Source and Swagger live in `api/` in this repo. */
+export const API = 'https://novadash-api.onrender.com';
+const PAGE = 100;
 
 @Injectable({ providedIn: 'root' })
 export class Api {
@@ -73,20 +86,31 @@ export class Api {
     return o;
   }
 
-  users() { return this.cached('users', () => this.http.get<{ users: User[] }>(`${DJ}/users?limit=0`).pipe(map(r => r.users))); }
-  posts() { return this.cached('posts', () => this.http.get<{ posts: Post[] }>(`${DJ}/posts?limit=0`).pipe(map(r => r.posts))); }
-  todos() { return this.cached('todos', () => this.http.get<{ todos: Todo[] }>(`${DJ}/todos?limit=0`).pipe(map(r => r.todos))); }
-  products() { return this.cached('products', () => this.http.get<{ products: Product[] }>(`${DJ}/products?limit=0`).pipe(map(r => r.products))); }
-  carts() { return this.cached('carts', () => this.http.get<{ carts: Cart[] }>(`${DJ}/carts?limit=0`).pipe(map(r => r.carts))); }
+  /** The API pages its lists, so read every page and hand back one array. */
+  private all<T>(key: string, path: string) {
+    return this.cached(key, () => this.fetchAll<T>(path));
+  }
 
-  user(id: string) { return this.http.get<User>(`${DJ}/users/${id}`); }
-  userPosts(id: string) { return this.http.get<{ posts: Post[] }>(`${DJ}/users/${id}/posts`).pipe(map(r => r.posts)); }
-  userTodos(id: string) { return this.http.get<{ todos: Todo[] }>(`${DJ}/users/${id}/todos`).pipe(map(r => r.todos)); }
-  post(id: string) { return this.http.get<Post>(`${DJ}/posts/${id}`); }
-  /** JSONPlaceholder carries 100 posts, so comments exist for post ids 1-100 only. */
-  comments(id: string) { return this.http.get<Comment[]>(`${JP}/posts/${id}/comments`); }
-  todo(id: string) { return this.http.get<Todo>(`${DJ}/todos/${id}`); }
-  product(id: string) { return this.http.get<Product>(`${DJ}/products/${id}`); }
-  jpTodos() { return this.cached('jptodos', () => this.http.get<JpTodo[]>(`${JP}/todos`)); }
-  jpUsers() { return this.cached('jpusers', () => this.http.get<{ id: number; name: string; company: { name: string } }[]>(`${JP}/users`)); }
+  private fetchAll<T>(path: string): Observable<T[]> {
+    const page = (n: number) => this.http.get<Paged<T>>(`${API}${path}?page=${n}&pageSize=${PAGE}`);
+    return page(1).pipe(switchMap(first => first.totalPages > 1
+      ? forkJoin(Array.from({ length: first.totalPages - 1 }, (_, i) => page(i + 2))).pipe(map(rest => [...first.items, ...rest.flatMap(r => r.items)]))
+      : of(first.items)));
+  }
+
+  users() { return this.all<User>('users', '/api/users'); }
+  posts() { return this.all<Post>('posts', '/api/posts'); }
+  todos() { return this.all<Todo>('todos', '/api/todos'); }
+  products() { return this.all<Product>('products', '/api/products'); }
+  carts() { return this.all<Cart>('carts', '/api/carts'); }
+
+  stats() { return this.cached('stats', () => this.http.get<DashboardStats>(`${API}/api/stats/dashboard`)); }
+
+  user(id: string) { return this.http.get<User>(`${API}/api/users/${id}`); }
+  userPosts(id: string) { return this.http.get<Post[]>(`${API}/api/users/${id}/posts`); }
+  userTodos(id: string) { return this.http.get<Todo[]>(`${API}/api/users/${id}/todos`); }
+  post(id: string) { return this.http.get<Post>(`${API}/api/posts/${id}`); }
+  comments(id: string) { return this.http.get<Comment[]>(`${API}/api/posts/${id}/comments`); }
+  todo(id: string) { return this.http.get<Todo>(`${API}/api/todos/${id}`); }
+  product(id: string) { return this.http.get<Product>(`${API}/api/products/${id}`); }
 }

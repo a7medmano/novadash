@@ -31,7 +31,7 @@ import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
 
       <div class="split2">
         <div class="card">
-          <header><h2>Profile</h2><span class="tag b">DummyJSON</span></header>
+          <header><h2>Profile</h2><span class="tag b">NovaDash API</span></header>
           <dl class="dl">
             <div><dt>Username</dt><dd>{{ u.username }}</dd></div>
             <div><dt>Age</dt><dd>{{ u.age }}</dd></div>

@@ -5,7 +5,7 @@ import { forkJoin } from 'rxjs';
 import { Api, query } from '../core/api';
 import { ErrorBox, Icon, Skel } from '../core/ui';
 import { Bars, C, Donut, LineChart } from '../core/charts';
-import { completion, count, money, pretty, audienceByAge, catalogByPrice, revenue, top, usersByState } from '../core/stats';
+import { money, pretty, audienceByAge, catalogByPrice } from '../core/stats';
 
 @Component({
   imports: [MatButtonToggleGroup, MatButtonToggle, RouterLink, Icon, Skel, ErrorBox, LineChart, Bars, Donut],
@@ -15,7 +15,7 @@ import { completion, count, money, pretty, audienceByAge, catalogByPrice, revenu
       <div>
         <span class="kicker">Overview</span>
         <h1>Welcome back, Ahmed</h1>
-        <p class="lede">Every figure on this page is computed from the API responses as they arrive. Nothing here is typed in by hand.</p>
+        <p class="lede">Every figure on this page comes from the NovaDash API, aggregated in PostgreSQL. Nothing here is typed in by hand.</p>
       </div>
       <a class="btn ghost sm" routerLink="/reports"><nd-icon name="reports"/>Open report</a>
     </header>
@@ -109,29 +109,29 @@ export class Dashboard {
   private api = inject(Api);
   mode = signal<'aud' | 'cat'>('aud');
 
-  q = query(() => forkJoin({ users: this.api.users(), products: this.api.products(), carts: this.api.carts(), posts: this.api.posts(), todos: this.api.todos() }));
+  q = query(() => forkJoin({ stats: this.api.stats(), users: this.api.users(), posts: this.api.posts(), products: this.api.products() }));
 
+  /** Counts, categories, regions and the top rated products all come from /api/stats/dashboard. */
   d = computed(() => {
     const r = this.q.state().data; if (!r) return null;
-    const rev = revenue(r.carts);
-    const catMap = count(r.products, p => p.category);
-    const all = top(catMap, 24);
+    const s = r.stats;
+    const all = s.topCategories;
     const head = all.slice(0, 6);
-    const rest = all.slice(6).reduce((s, x) => s + x.value, 0);
+    const rest = all.slice(6).reduce((a, x) => a + x.value, 0);
     return {
-      users: r.users.length,
-      states: new Set(r.users.map(u => u.address.state)).size,
-      rev: money(rev.total), avg: money(rev.avg), carts: r.carts.length,
-      posts: r.posts.length, products: r.products.length, todos: r.todos.length,
-      done: Math.round(completion(r.todos)),
-      reviews: r.products.reduce((a, p) => a + p.reviews.length, 0),
-      rating: (r.products.reduce((a, p) => a + p.rating, 0) / r.products.length).toFixed(2),
-      regions: usersByState(r.users, 10),
-      catCount: catMap.size,
+      users: s.users,
+      states: s.states,
+      rev: money(s.revenue), avg: money(s.averageCartValue), carts: s.carts,
+      posts: s.posts, products: s.products, todos: s.todos,
+      done: Math.round(s.todoCompletionPercent),
+      reviews: s.reviews,
+      rating: s.averageRating.toFixed(2),
+      regions: s.usersByState,
+      catCount: s.categories,
       cats: rest
         ? [...head.map(h => ({ ...h, name: pretty(h.name) })), { name: 'Other (' + (all.length - 6) + ' categories)', value: rest }]
         : head.map(h => ({ ...h, name: pretty(h.name) })),
-      best: [...r.products].sort((a, b) => b.rating - a.rating).slice(0, 4).map(p => ({ ...p, prettyCat: pretty(p.category) })),
+      best: s.topRatedProducts.map(p => ({ ...p, prettyCat: pretty(p.category) })),
       users_raw: r.users, posts_raw: r.posts, products_raw: r.products,
     };
   });

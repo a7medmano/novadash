@@ -13,7 +13,7 @@ import { ErrorBox, Icon, Pager, Skel } from '../core/ui';
       <div>
         <span class="kicker">Work</span>
         <h1>Todos</h1>
-        <p class="lede">{{ total() }} tasks from DummyJSON. {{ donePct() }}% of them are closed. Filter to open work, or search the list.</p>
+        <p class="lede">{{ total() }} tasks from the NovaDash API. {{ donePct() }}% of them are closed. Filter to open work, or search the list.</p>
       </div>
     </header>
 

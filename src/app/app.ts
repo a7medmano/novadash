@@ -49,7 +49,7 @@ import { uiFeature, UiActions } from './state/ui.state';
         <nd-avatar name="Ahmed Sobhi" size="2.35rem"/>
         <div><b>Ahmed Sobhi</b><small>Angular frontend developer</small></div>
       </a>
-      <p class="src-note">Live figures from <a href="https://dummyjson.com" target="_blank" rel="noopener">DummyJSON</a> and <a href="https://jsonplaceholder.typicode.com" target="_blank" rel="noopener">JSONPlaceholder</a>.</p>
+      <p class="src-note">Live figures from the <a href="https://novadash-api.onrender.com/swagger/index.html" target="_blank" rel="noopener">NovaDash API</a>, a .NET service in this repository.</p>
     </aside>
 
     <div class="scrim" (click)="closeMenu()" aria-hidden="true"></div>

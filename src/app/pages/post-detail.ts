@@ -29,9 +29,9 @@ import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
       </article>
 
       <div class="card">
-        <header><h2>Comments</h2><span class="tag b">JSONPlaceholder</span></header>
+        <header><h2>Comments</h2><span class="tag b">NovaDash API</span></header>
         @if (!v.comments.length) {
-          <div class="empty"><b>No comments</b>JSONPlaceholder only carries comments for posts 1-100, so this post has none.</div>
+          <div class="empty"><b>No comments</b>Nobody has commented on this post yet.</div>
         }
         <div class="list">
           @for (c of v.comments; track c.id) {

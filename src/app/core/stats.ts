@@ -41,7 +41,7 @@ export function ageBands(users: User[]) {
   return bands.map(([name, lo, hi]) => ({ name, value: users.filter(u => u.age >= lo && u.age <= hi).length }));
 }
 export function completion(todos: Todo[]) { return todos.length ? todos.filter(t => t.completed).length / todos.length * 100 : 0; }
-/** DummyJSON categories arrive as kebab-case; show them as words. */
+/** Categories arrive as kebab-case; show them as words. */
 export const usd = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 export const pretty = (s: string) => s.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 export const money = (n: number) => n >= 1e6 ? '$' + (n / 1e6).toFixed(2) + 'M' : n >= 1000 ? '$' + (n / 1000).toFixed(1) + 'K' : '$' + n.toFixed(0);

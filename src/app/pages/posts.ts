@@ -15,7 +15,7 @@ import { count, top } from '../core/stats';
       <div>
         <span class="kicker">Content</span>
         <h1>Posts</h1>
-        <p class="lede">{{ total() }} posts from DummyJSON, with their tags, views and reactions. Filter by tag or sort by what got read.</p>
+        <p class="lede">{{ total() }} posts from the NovaDash API, with their tags, views and reactions. Filter by tag or sort by what got read.</p>
       </div>
     </header>
 

@@ -15,7 +15,7 @@ import { pretty } from '../core/stats';
       <div>
         <span class="kicker">Catalog</span>
         <h1>Products</h1>
-        <p class="lede">{{ total() }} products from DummyJSON, across {{ cats().length }} categories. Every card opens the full record with its reviews.</p>
+        <p class="lede">{{ total() }} products from the NovaDash API, across {{ cats().length }} categories. Every card opens the full record with its reviews.</p>
       </div>
     </header>
 

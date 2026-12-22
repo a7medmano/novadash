@@ -117,12 +117,22 @@ describe('Api', () => {
 
   afterEach(() => http.verify());
 
-  it('requests the full user list from DummyJSON and unwraps it', () => {
+  it('requests the first page of users and unwraps it', () => {
     let got: unknown;
     api.users().subscribe(u => (got = u));
-    const req = http.expectOne('https://dummyjson.com/users?limit=0');
+    const req = http.expectOne('https://novadash-api.onrender.com/api/users?page=1&pageSize=100');
     expect(req.request.method).toBe('GET');
-    req.flush({ users: [{ id: 1 }, { id: 2 }], total: 2 });
+    req.flush({ items: [{ id: 1 }, { id: 2 }], page: 1, pageSize: 100, total: 2, totalPages: 1 });
+    expect(got).toEqual([{ id: 1 }, { id: 2 }]);
+  });
+
+  it('reads every page when the API reports more than one', () => {
+    let got: unknown;
+    api.posts().subscribe(p => (got = p));
+    http.expectOne('https://novadash-api.onrender.com/api/posts?page=1&pageSize=100')
+      .flush({ items: [{ id: 1 }], page: 1, pageSize: 100, total: 2, totalPages: 2 });
+    http.expectOne('https://novadash-api.onrender.com/api/posts?page=2&pageSize=100')
+      .flush({ items: [{ id: 2 }], page: 2, pageSize: 100, total: 2, totalPages: 2 });
     expect(got).toEqual([{ id: 1 }, { id: 2 }]);
   });
 
@@ -130,46 +140,52 @@ describe('Api', () => {
     const seen: unknown[] = [];
     api.products().subscribe(p => seen.push(p));
     api.products().subscribe(p => seen.push(p));
-    http.expectOne('https://dummyjson.com/products?limit=0').flush({ products: [{ id: 9 }] });
+    http.expectOne('https://novadash-api.onrender.com/api/products?page=1&pageSize=100')
+      .flush({ items: [{ id: 9 }], page: 1, pageSize: 100, total: 1, totalPages: 1 });
     expect(seen).toEqual([[{ id: 9 }], [{ id: 9 }]]);
   });
 
   it('serves a later subscriber from the cache without a new request', () => {
     api.posts().subscribe();
-    http.expectOne('https://dummyjson.com/posts?limit=0').flush({ posts: [] });
+    http.expectOne('https://novadash-api.onrender.com/api/posts?page=1&pageSize=100')
+      .flush({ items: [], page: 1, pageSize: 100, total: 0, totalPages: 0 });
     let got: unknown;
     api.posts().subscribe(p => (got = p));
-    http.expectNone('https://dummyjson.com/posts?limit=0');
+    http.expectNone('https://novadash-api.onrender.com/api/posts?page=1&pageSize=100');
     expect(got).toEqual([]);
   });
 
   it('does not cache a failed request, so a retry hits the network again', () => {
     api.todos().subscribe({ error: () => undefined });
-    http.expectOne('https://dummyjson.com/todos?limit=0').flush('nope', { status: 500, statusText: 'Server Error' });
+    http.expectOne('https://novadash-api.onrender.com/api/todos?page=1&pageSize=100')
+      .flush('nope', { status: 500, statusText: 'Server Error' });
     let got: unknown;
     api.todos().subscribe(t => (got = t));
-    http.expectOne('https://dummyjson.com/todos?limit=0').flush({ todos: [{ id: 1 }] });
+    http.expectOne('https://novadash-api.onrender.com/api/todos?page=1&pageSize=100')
+      .flush({ items: [{ id: 1 }], page: 1, pageSize: 100, total: 1, totalPages: 1 });
     expect(got).toEqual([{ id: 1 }]);
   });
 
   it('refresh() clears the cache and bumps the version', () => {
     api.carts().subscribe();
-    http.expectOne('https://dummyjson.com/carts?limit=0').flush({ carts: [] });
+    http.expectOne('https://novadash-api.onrender.com/api/carts?page=1&pageSize=100')
+      .flush({ items: [], page: 1, pageSize: 100, total: 0, totalPages: 0 });
     const before = api.version();
     api.refresh();
     expect(api.version()).toBe(before + 1);
     api.carts().subscribe();
-    http.expectOne('https://dummyjson.com/carts?limit=0').flush({ carts: [] });
+    http.expectOne('https://novadash-api.onrender.com/api/carts?page=1&pageSize=100')
+      .flush({ items: [], page: 1, pageSize: 100, total: 0, totalPages: 0 });
   });
 
-  it('sends detail lookups to the right host and path', () => {
+  it('sends detail lookups to the right path', () => {
     api.user('7').subscribe();
-    expect(http.expectOne('https://dummyjson.com/users/7').request.method).toBe('GET');
+    expect(http.expectOne('https://novadash-api.onrender.com/api/users/7').request.method).toBe('GET');
     api.comments('3').subscribe();
-    expect(http.expectOne('https://jsonplaceholder.typicode.com/posts/3/comments').request.method).toBe('GET');
+    expect(http.expectOne('https://novadash-api.onrender.com/api/posts/3/comments').request.method).toBe('GET');
     let posts: unknown;
     api.userPosts('7').subscribe(p => (posts = p));
-    http.expectOne('https://dummyjson.com/users/7/posts').flush({ posts: [{ id: 1 }] });
+    http.expectOne('https://novadash-api.onrender.com/api/users/7/posts').flush([{ id: 1 }]);
     expect(posts).toEqual([{ id: 1 }]);
   });
 });

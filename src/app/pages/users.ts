@@ -13,7 +13,7 @@ import { Avatar, ErrorBox, Icon, Pager, Skel } from '../core/ui';
       <div>
         <span class="kicker">People</span>
         <h1>Users</h1>
-        <p class="lede">{{ total() }} people from DummyJSON. Search by name, email, city or company, then open a record for the full profile.</p>
+        <p class="lede">{{ total() }} people from the NovaDash API. Search by name, email, city or company, then open a record for the full profile.</p>
       </div>
     </header>
 

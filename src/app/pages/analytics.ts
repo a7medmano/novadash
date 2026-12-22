@@ -13,7 +13,7 @@ import { ageBands, catalogByPrice, audienceByAge, pretty, top, usersByState } fr
       <div>
         <span class="kicker">Analytics</span>
         <h1>What the data actually says</h1>
-        <p class="lede">Both APIs ship flat records with no time series, so every chart here buckets real attributes such as age, price, tags and stock, instead of inventing a trend line.</p>
+        <p class="lede">Every chart here buckets real attributes such as age, price, tags and stock from the API records, instead of inventing a trend line.</p>
       </div>
     </header>
 
@@ -53,9 +53,9 @@ import { ageBands, catalogByPrice, audienceByAge, pretty, top, usersByState } fr
           <p class="cap">Units in stock summed per product category.</p>
         </div>
         <div class="card">
-          <header><h2>Todos done per person</h2><span class="sub">JSONPlaceholder</span></header>
+          <header><h2>Todos done per person</h2><span class="sub">NovaDash API</span></header>
           <nd-bars [items]="v.jp"/>
-          <p class="cap">Completed todos on the second API, grouped by the person who owns them.</p>
+          <p class="cap">Completed todos grouped by the person who owns them.</p>
         </div>
         <div class="card">
           <header><h2>Users by state</h2><span class="sub">{{ v.states }} states</span></header>
@@ -68,7 +68,7 @@ import { ageBands, catalogByPrice, audienceByAge, pretty, top, usersByState } fr
 })
 export class Analytics {
   private api = inject(Api);
-  q = query(() => forkJoin({ users: this.api.users(), products: this.api.products(), posts: this.api.posts(), todos: this.api.todos(), jpt: this.api.jpTodos(), jpu: this.api.jpUsers() }));
+  q = query(() => forkJoin({ users: this.api.users(), products: this.api.products(), posts: this.api.posts(), todos: this.api.todos() }));
   d = computed(() => {
     const r = this.q.state().data; if (!r) return null;
     const age = audienceByAge(r.users, r.posts);
@@ -78,10 +78,11 @@ export class Analytics {
     const stock = new Map<string, number>();
     r.products.forEach(p => stock.set(p.category, (stock.get(p.category) ?? 0) + p.stock));
     const done = r.todos.filter(t => t.completed).length;
+    const owner = new Map(r.users.map(u => [u.id, u.firstName]));
     const jp = new Map<string, number>();
-    r.jpt.forEach(t => {
-      const u = r.jpu.find(x => x.id === t.userId);
-      if (u && t.completed) { const n = u.name.split(' ')[0]; jp.set(n, (jp.get(n) ?? 0) + 1); }
+    r.todos.forEach(t => {
+      const n = owner.get(t.userId);
+      if (n && t.completed) jp.set(n, (jp.get(n) ?? 0) + 1);
     });
     return {
       age,
