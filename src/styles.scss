@@ -49,7 +49,6 @@ body::after{
 .ico svg{width:100%;height:100%}
 
 
-@media (min-width: t.$bp-lg){ .burger{display:none} }
 
 
 
@@ -58,46 +57,15 @@ body::after{
    The shell's layout, colour and type are Tailwind utilities in
    src/app/app.ts. What stays here is state the markup toggles. */
 .side-open{transform:none;box-shadow:24px 0 60px rgba(0,0,0,.6)}
+.spin .ico{animation:spin .9s linear infinite}
 @media (min-width: t.$bp-lg){ .side-open{box-shadow:none} }
 .nav a .ico{opacity:.9}
 .nav a[data-active=true] .ico{opacity:1}
 
 /* ============================================================ topbar */
-.top{
-  position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;
-  padding:10px 14px;background:rgba(0,0,0,.74);
-  -webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);
-  border-bottom:1px solid var(--line);
-}
-@media (min-width: t.$bp-sm){ .top{padding:12px 24px;gap:14px} }
-@media (min-width: t.$bp-lg){ .top{padding:14px 32px} }
 
-.iconbtn{
-  width:40px;height:40px;flex:none;border-radius:t.$r-12;display:grid;place-items:center;
-  border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--tx);
-  cursor:pointer;transition:border-color .2s var(--ease),background .2s var(--ease),color .2s,transform .2s;
-}
-.iconbtn:hover{border-color:rgba(t.$acc,.6);background:rgba(t.$acc,.12);color:#fff}
-.iconbtn:active{transform:scale(.94)}
-.iconbtn:disabled{opacity:.55;cursor:progress}
-.iconbtn.spin .ico{animation:spin .9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.burger{display:grid}
 
-.sbox{
-  display:flex;align-items:center;gap:9px;flex:1;min-width:0;
-  padding:9px 12px;border-radius:t.$r-12;color:var(--mut);
-  background:rgba(255,255,255,.04);border:1px solid var(--line);
-  transition:border-color .2s var(--ease),background .2s var(--ease),box-shadow .2s var(--ease);
-}
-.sbox:hover{border-color:rgba(255,255,255,.24)}
-.sbox:focus-within{border-color:var(--acc);background:rgba(t.$acc,.08);box-shadow:0 0 0 3px rgba(t.$acc,.16)}
-.sbox input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--fg);font-size:.9375rem}
-.sbox input::placeholder{color:#7c7c88}
-.sbox input::-webkit-search-cancel-button{-webkit-appearance:none}
-.topr{margin-left:auto;display:flex;align-items:center;gap:8px}
-.top .avatar{transition:box-shadow .2s var(--ease),transform .2s var(--ease)}
-.top a.avatar:hover{transform:translateY(-1px);box-shadow:0 0 0 2px rgba(t.$acc,.7)}
 
 /* ============================================================ page */
 .page{
@@ -205,8 +173,6 @@ a.card:active{transform:translateY(-1px)}
 
 /* ============================================================ controls */
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.tools .sbox{flex:1 1 100%;max-width:none}
-@media (min-width: t.$bp-sm){ .tools .sbox{flex:1 1 18rem;max-width:24rem} }
 select{
   appearance:none;-webkit-appearance:none;cursor:pointer;
   background:rgba(255,255,255,.04) url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239a9aa6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;
@@ -451,8 +417,6 @@ a.li:hover{border-color:rgba(t.$acc,.5);background:rgba(t.$acc,.08);transform:tr
 .card.fill .hbars{flex:1;justify-content:space-between}
 .card.fill .cap{margin-top:auto;padding-top:12px}
 .card.fill .list{flex:1}
-@media (min-width: t.$bp-lg){ .burger{display:none} }
-@media (min-width: t.$bp-sm){ .top .sbox{max-width:34rem} }
 
 /* ---------- numeric cells ---------- */
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
@@ -484,7 +448,6 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 /* ---------- phone toolbar: search full width, filters two-up ---------- */
 @media (max-width: t.$bp-sm - 1px){
   .tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .tools .sbox{grid-column:1 / -1;flex:none;max-width:none}
   .tools select{width:100%;min-width:0;flex:none}
   .tools .seg{grid-column:1 / -1;justify-content:space-between}
   .tools .seg button{flex:1}
