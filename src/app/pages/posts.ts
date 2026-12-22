@@ -38,16 +38,16 @@ import { count, top } from '../core/stats';
     </div>
 
     @if (q.state().error) { <nd-error [msg]="q.state().error!" (retry)="q.reload()"/> }
-    @else if (q.state().loading) { <div class="cards">@for (i of [1,2,3,4,5,6]; track i) { <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0"><nd-skel h="9rem"/></div> }</div> }
+    @else if (q.state().loading) { <div class="cards grid grid-cols-1 gap-[var(--gap)] xs:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">@for (i of [1,2,3,4,5,6]; track i) { <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0"><nd-skel h="9rem"/></div> }</div> }
     @else if (!rows().length) { <div class="card empty relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0 px-4 py-[36px] text-center text-[.875rem] text-mut [&>b]:mb-1.5 [&>b]:block [&>b]:text-[1rem] [&>b]:font-bold [&>b]:text-tx"><b>No matches</b>No post matches these filters.</div> }
     @else {
-      <div class="cards">
+      <div class="cards grid grid-cols-1 gap-[var(--gap)] xs:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
         @for (p of paged(); track p.id) {
           <a class="card pcard relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0 transition-[border-color,transform,background-color] duration-[220ms] ease-[var(--ease)] hover:border-acc/55 hover:bg-card-hi hover:-translate-y-[3px] active:-translate-y-px" [routerLink]="['/posts', p.id]">
             <div class="tags flex flex-wrap gap-1.5">@for (t of p.tags; track t) { <span class="tag inline-flex items-center rounded-pill border border-acc/22 bg-acc/14 px-[9px] py-[2px] text-[.6875rem] font-semibold capitalize text-acc-2">{{ t }}</span> }</div>
             <h3>{{ p.title }}</h3>
             <p>{{ p.body }}</p>
-            <div class="meta" style="margin-top:auto;padding-top:10px">
+            <div class="meta flex flex-wrap items-center gap-3.5 text-[.8125rem] text-mut" style="margin-top:auto;padding-top:10px">
               <span><nd-icon name="eye"/>{{ p.views }}</span>
               <span><nd-icon name="heart"/>{{ p.reactions.likes }}</span>
               <span><nd-icon name="users"/>{{ names().get(p.userId) ?? 'User ' + p.userId }}</span>

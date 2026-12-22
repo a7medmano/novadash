@@ -38,7 +38,7 @@ import { ErrorBox, Icon, Pager, Skel } from '../core/ui';
               <span class="chk" [class.done]="t.completed" aria-hidden="true">@if (t.completed) { <nd-icon name="check"/> }</span>
               <span style="flex:1;min-width:0">
                 <span [class.done-t]="t.completed" style="font-size:.9375rem">{{ t.todo }}</span>
-                <span class="meta" style="margin-top:4px"><span>{{ names().get(t.userId) ?? 'User ' + t.userId }}</span></span>
+                <span class="meta flex flex-wrap items-center gap-3.5 text-[.8125rem] text-mut" style="margin-top:4px"><span>{{ names().get(t.userId) ?? 'User ' + t.userId }}</span></span>
               </span>
               <span class="tag hide-s inline-flex items-center rounded-pill border border-acc/22 bg-acc/14 px-[9px] py-[2px] text-[.6875rem] font-semibold capitalize text-acc-2" [class.g]="t.completed" [class.a]="!t.completed">{{ t.completed ? 'Done' : 'Open' }}</span>
             </a>

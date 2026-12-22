@@ -17,7 +17,7 @@ import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
         <div class="tags flex flex-wrap gap-1.5" style="margin-bottom:12px">@for (t of v.post.tags; track t) { <span class="tag inline-flex items-center rounded-pill border border-acc/22 bg-acc/14 px-[9px] py-[2px] text-[.6875rem] font-semibold capitalize text-acc-2">{{ t }}</span> }</div>
         <h1 style="margin:0 0 12px;max-width:26ch">{{ v.post.title }}</h1>
         <p class="prose" style="max-width:70ch">{{ v.post.body }}</p>
-        <div class="meta" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line-2)">
+        <div class="meta flex flex-wrap items-center gap-3.5 text-[.8125rem] text-mut" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line-2)">
           <span><nd-icon name="eye"/>{{ v.post.views }} views</span>
           <span><nd-icon name="heart"/>{{ v.post.reactions.likes }} likes</span>
           @if (v.author) {
@@ -37,7 +37,7 @@ import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
           @for (c of v.comments; track c.id) {
             <div class="li flex items-start gap-3 rounded-md border border-line-2 bg-white/[.025] p-3 transition-[border-color,background-color,transform] duration-[180ms] ease-[var(--ease)]">
               <nd-avatar [name]="c.name" size="2.1rem"/>
-              <div style="flex:1;min-width:0"><b>{{ c.name }}</b><p class="mono" style="font-size:.75rem">{{ c.email }}</p><p>{{ c.body }}</p></div>
+              <div style="flex:1;min-width:0"><b>{{ c.name }}</b><p class="mono [font-family:var(--mono)] text-[.8125rem] text-mut" style="font-size:.75rem">{{ c.email }}</p><p>{{ c.body }}</p></div>
             </div>
           }
         </div>

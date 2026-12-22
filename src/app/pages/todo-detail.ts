@@ -17,12 +17,12 @@ import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
         <span class="tag inline-flex items-center rounded-pill border border-acc/22 bg-acc/14 px-[9px] py-[2px] text-[.6875rem] font-semibold capitalize text-acc-2" [class.g]="v.todo.completed" [class.a]="!v.todo.completed">{{ v.todo.completed ? 'Done' : 'Open' }}</span>
         <h1 style="margin:12px 0 20px;max-width:30ch" [class.done-t]="v.todo.completed">{{ v.todo.todo }}</h1>
         <dl class="dl">
-          <div><dt>Todo ID</dt><dd class="mono">#{{ v.todo.id }}</dd></div>
+          <div><dt>Todo ID</dt><dd class="mono [font-family:var(--mono)] text-[.8125rem] text-mut">#{{ v.todo.id }}</dd></div>
           <div><dt>Status</dt><dd>{{ v.todo.completed ? 'Completed' : 'Still open' }}</dd></div>
           <div><dt>Owner</dt>
             <dd>
               @if (v.user) {
-                <a class="who" [routerLink]="['/users', v.user.id]" style="color:var(--acc-2);display:inline-flex">
+                <a class="who flex min-w-0 items-center gap-[11px] [&>b]:block [&>b]:font-semibold [&>b]:leading-[1.25] [&>small]:block [&>small]:text-[.75rem] [&>small]:text-mut" [routerLink]="['/users', v.user.id]" style="color:var(--acc-2);display:inline-flex">
                   <nd-avatar [src]="v.user.image" [name]="v.user.firstName" size="1.7rem"/>{{ v.user.firstName }} {{ v.user.lastName }}
                 </a>
               } @else { User {{ v.todo.userId }} }

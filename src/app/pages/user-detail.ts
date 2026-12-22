@@ -14,12 +14,12 @@ import { Avatar, ErrorBox, Icon, Skel } from '../core/ui';
     @else {
       @let v = q.state().data!; @let u = v.user;
       <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0">
-        <div class="who" style="gap:16px;flex-wrap:wrap;align-items:flex-start">
+        <div class="who flex min-w-0 items-center gap-[11px] [&>b]:block [&>b]:font-semibold [&>b]:leading-[1.25] [&>small]:block [&>small]:text-[.75rem] [&>small]:text-mut" style="gap:16px;flex-wrap:wrap;align-items:flex-start">
           <nd-avatar [src]="u.image" [name]="u.firstName + ' ' + u.lastName" size="4.5rem"/>
           <div style="flex:1;min-width:14rem">
             <h1 style="margin:0">{{ u.firstName }} {{ u.lastName }}</h1>
             <p class="sub">{{ u.company?.title }} · {{ u.company?.name }}</p>
-            <div class="meta" style="margin-top:10px">
+            <div class="meta flex flex-wrap items-center gap-3.5 text-[.8125rem] text-mut" style="margin-top:10px">
               <span><nd-icon name="mail"/>{{ u.email }}</span>
               <span><nd-icon name="phone"/>{{ u.phone }}</span>
               <span><nd-icon name="pin"/>{{ u.address.city }}, {{ u.address.state }}</span>

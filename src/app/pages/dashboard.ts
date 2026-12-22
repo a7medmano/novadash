@@ -95,7 +95,7 @@ import { money, pretty, audienceByAge, catalogByPrice } from '../core/stats';
               <a class="li flex items-start gap-3 rounded-md border border-line-2 bg-white/[.025] p-3 transition-[border-color,background-color,transform] duration-[180ms] ease-[var(--ease)] hover:border-acc/50 hover:bg-acc/8 hover:translate-x-0.5" [routerLink]="['/products', p.id]">
                 <span class="pthumb"><img [src]="p.thumbnail" alt="" loading="lazy"/></span>
                 <div style="flex:1;min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ p.title }}</b><p>{{ p.prettyCat }}</p></div>
-                <span class="stars"><nd-icon name="star"/>{{ p.rating }}</span>
+                <span class="stars inline-flex items-center gap-1 text-[.8125rem] font-bold tabular-nums text-warn"><nd-icon name="star"/>{{ p.rating }}</span>
               </a>
             }
           </div>

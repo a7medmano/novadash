@@ -17,7 +17,7 @@ import { SettingKey, SettingsActions, settingsFeature } from '../state/settings.
     </header>
 
     <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0" style="max-width:44rem">
-      <div class="who" style="margin-bottom:18px">
+      <div class="who flex min-w-0 items-center gap-[11px] [&>b]:block [&>b]:font-semibold [&>b]:leading-[1.25] [&>small]:block [&>small]:text-[.75rem] [&>small]:text-mut" style="margin-bottom:18px">
         <nd-avatar name="Ahmed Sobhi" size="3.2rem"/>
         <div><b>Ahmed Sobhi</b><small>Angular frontend developer</small></div>
       </div>

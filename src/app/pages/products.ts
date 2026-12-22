@@ -38,21 +38,21 @@ import { pretty } from '../core/stats';
     </div>
 
     @if (q.state().error) { <nd-error [msg]="q.state().error!" (retry)="q.reload()"/> }
-    @else if (q.state().loading) { <div class="cards grid2">@for (i of [1,2,3,4,5,6,7,8]; track i) { <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0"><nd-skel h="15rem"/></div> }</div> }
+    @else if (q.state().loading) { <div class="cards grid2 grid grid-cols-2 gap-3 sm:gap-[var(--gap)] lg:grid-cols-3 2xl:grid-cols-4">@for (i of [1,2,3,4,5,6,7,8]; track i) { <div class="card relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0"><nd-skel h="15rem"/></div> }</div> }
     @else if (!rows().length) { <div class="card empty relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0 px-4 py-[36px] text-center text-[.875rem] text-mut [&>b]:mb-1.5 [&>b]:block [&>b]:text-[1rem] [&>b]:font-bold [&>b]:text-tx"><b>No matches</b>No product matches these filters.</div> }
     @else {
-      <div class="cards grid2">
+      <div class="cards grid2 grid grid-cols-2 gap-3 sm:gap-[var(--gap)] lg:grid-cols-3 2xl:grid-cols-4">
         @for (p of paged(); track p.id) {
           <a class="card pcard relative min-w-0 rounded-xl border border-line bg-card p-4 sm:p-5 xl:p-[22px] [&>header]:mb-4 [&>header]:flex [&>header]:flex-wrap [&>header]:items-center [&>header]:justify-between [&>header]:gap-2.5 [&>header>h2]:min-w-0 transition-[border-color,transform,background-color] duration-[220ms] ease-[var(--ease)] hover:border-acc/55 hover:bg-card-hi hover:-translate-y-[3px] active:-translate-y-px" [routerLink]="['/products', p.id]">
-            <div class="im"><img [src]="p.thumbnail" [alt]="p.title" loading="lazy"/></div>
-            <div class="row2" style="align-items:center">
+            <div class="im grid aspect-[4/3] place-items-center overflow-hidden rounded-md border border-line-2 bg-[radial-gradient(circle_at_50%_45%,rgba(139,92,246,.20),rgba(255,255,255,.03)_62%)]"><img [src]="p.thumbnail" [alt]="p.title" loading="lazy"/></div>
+            <div class="row2 flex items-center justify-between gap-2" style="align-items:center">
               <span class="tag inline-flex items-center rounded-pill border border-acc/22 bg-acc/14 px-[9px] py-[2px] text-[.6875rem] font-semibold capitalize text-acc-2">{{ pretty(p.category) }}</span>
               @if (p.discountPercentage >= 1) { <span class="tag g inline-flex items-center rounded-pill border border-acc/22 bg-acc/14 px-[9px] py-[2px] text-[.6875rem] font-semibold capitalize text-acc-2">-{{ p.discountPercentage | number: '1.0-0' }}%</span> }
             </div>
             <h3>{{ p.title }}</h3>
-            <div class="row2" style="margin-top:auto;padding-top:2px">
-              <span class="price">&#36;{{ p.price }}</span>
-              <span class="stars"><nd-icon name="star"/>{{ p.rating }}</span>
+            <div class="row2 flex items-center justify-between gap-2" style="margin-top:auto;padding-top:2px">
+              <span class="price font-extrabold text-[1.0625rem] tracking-[-.02em] tabular-nums">&#36;{{ p.price }}</span>
+              <span class="stars inline-flex items-center gap-1 text-[.8125rem] font-bold tabular-nums text-warn"><nd-icon name="star"/>{{ p.rating }}</span>
             </div>
           </a>
         }
