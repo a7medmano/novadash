@@ -96,23 +96,15 @@ h3{font-size:var(--fs-h3);font-weight:700;letter-spacing:-.01em}
 .chip.a{background:rgba(251,191,36,.12);color:#fcd34d;border-color:rgba(251,191,36,.22)}
 .chip.r{background:rgba(251,113,133,.12);color:#fda4af;border-color:rgba(251,113,133,.22)}
 .chip.b{background:rgba(t.$acc,.16);color:var(--acc-2);border-color:rgba(t.$acc,.28)}
-.chip.neu{background:rgba(255,255,255,.05)}
 
 /* ============================================================ charts */
 .chart{width:100%;height:auto;display:block;overflow:visible}
-.chart .grid{stroke:rgba(255,255,255,.07);stroke-dasharray:3 5}
-.chart .axis{fill:#7c7c88;font-size:11px;font-family:var(--font)}
-.chart .axis.hi{fill:var(--tx);font-weight:700}
-.chart .dot{stroke:#000;stroke-width:1.6;transition:r .15s var(--ease)}
-.chart .dot:hover{r:5.4}
 .lg span{display:inline-flex;align-items:center;gap:6px}
 .lg i{width:8px;height:8px;border-radius:3px;flex:none}
 
 .donut-wrap{display:flex;flex-direction:column;gap:18px;align-items:center}
 @media (min-width: t.$bp-xs){ .donut-wrap{flex-direction:row;align-items:center;gap:22px} }
 .donut{width:150px;height:150px;flex:none}
-.donut-n{fill:var(--fg);font-size:22px;font-weight:800;font-family:var(--font);letter-spacing:-.02em}
-.donut-s{fill:var(--mut);font-size:8.5px;font-family:var(--font);letter-spacing:.14em;text-transform:uppercase;font-weight:600}
 .legend li{display:grid;grid-template-columns:10px minmax(0,1fr) auto auto;align-items:center;gap:10px;font-size:.8125rem}
 .legend i{width:8px;height:8px;border-radius:3px}
 .legend .nm{color:var(--mut);text-transform:capitalize;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -255,8 +247,6 @@ tbody tr:last-child td{border-bottom:0}
 .card.fill{display:flex;flex-direction:column}
 .card.fill .donut-wrap{flex:1;justify-content:center}
 .card-foot b{color:var(--tx);font-weight:700}
-.legend.cols2{display:grid;grid-template-columns:1fr;gap:9px}
-@media (min-width: t.$bp-xs){ .legend.cols2{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px} }
 
 /* product thumb tile (list rows) */
 .pthumb{
