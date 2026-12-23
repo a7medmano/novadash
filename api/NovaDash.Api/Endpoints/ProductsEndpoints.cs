@@ -74,7 +74,7 @@ public static class ProductsEndpoints
         group.MapGet("/{id:int}", async (int id, NovaDashDbContext db, CancellationToken ct) =>
         {
             var product = await db.Products.AsNoTracking().Include(p => p.Reviews).FirstOrDefaultAsync(p => p.Id == id, ct);
-            return product is null ? Results.NotFound(new { message = $"Product {id} was not found." }) : Results.Ok(product.ToDto());
+            return product is null ? Problems.NotFound($"Product {id} was not found.") : Results.Ok(product.ToDto());
         })
         .WithSummary("Get one product, with its reviews")
         .Produces<ProductDto>()

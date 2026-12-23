@@ -54,7 +54,7 @@ public static class CartsEndpoints
         group.MapGet("/{id:int}", async (int id, NovaDashDbContext db, CancellationToken ct) =>
         {
             var cart = await db.Carts.AsNoTracking().Include(c => c.Items).FirstOrDefaultAsync(c => c.Id == id, ct);
-            return cart is null ? Results.NotFound(new { message = $"Cart {id} was not found." }) : Results.Ok(cart.ToDto());
+            return cart is null ? Problems.NotFound($"Cart {id} was not found.") : Results.Ok(cart.ToDto());
         })
         .WithSummary("Get one cart")
         .Produces<CartDto>()

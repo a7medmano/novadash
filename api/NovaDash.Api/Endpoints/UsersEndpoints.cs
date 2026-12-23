@@ -61,7 +61,7 @@ public static class UsersEndpoints
         group.MapGet("/{id:int}", async (int id, NovaDashDbContext db, CancellationToken ct) =>
         {
             var user = await db.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Id == id, ct);
-            return user is null ? Results.NotFound(new { message = $"User {id} was not found." }) : Results.Ok(user.ToDto());
+            return user is null ? Problems.NotFound($"User {id} was not found.") : Results.Ok(user.ToDto());
         })
         .WithSummary("Get one user")
         .Produces<UserDto>()
@@ -71,7 +71,7 @@ public static class UsersEndpoints
         {
             if (!await db.Users.AnyAsync(u => u.Id == id, ct))
             {
-                return Results.NotFound(new { message = $"User {id} was not found." });
+                return Problems.NotFound($"User {id} was not found.");
             }
             var posts = await db.Posts.AsNoTracking().Where(p => p.UserId == id).OrderByDescending(p => p.CreatedAt).ToListAsync(ct);
             return Results.Ok(posts.Select(p => p.ToDto()).ToList());
@@ -84,7 +84,7 @@ public static class UsersEndpoints
         {
             if (!await db.Users.AnyAsync(u => u.Id == id, ct))
             {
-                return Results.NotFound(new { message = $"User {id} was not found." });
+                return Problems.NotFound($"User {id} was not found.");
             }
             var todos = await db.Todos.AsNoTracking().Where(t => t.UserId == id).OrderBy(t => t.Id).ToListAsync(ct);
             return Results.Ok(todos.Select(t => t.ToDto()).ToList());

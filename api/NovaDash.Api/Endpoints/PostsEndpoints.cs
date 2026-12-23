@@ -50,7 +50,7 @@ public static class PostsEndpoints
         group.MapGet("/{id:int}", async (int id, NovaDashDbContext db, CancellationToken ct) =>
         {
             var post = await db.Posts.AsNoTracking().FirstOrDefaultAsync(p => p.Id == id, ct);
-            return post is null ? Results.NotFound(new { message = $"Post {id} was not found." }) : Results.Ok(post.ToDto());
+            return post is null ? Problems.NotFound($"Post {id} was not found.") : Results.Ok(post.ToDto());
         })
         .WithSummary("Get one post")
         .Produces<PostDto>()
@@ -60,7 +60,7 @@ public static class PostsEndpoints
         {
             if (!await db.Posts.AnyAsync(p => p.Id == id, ct))
             {
-                return Results.NotFound(new { message = $"Post {id} was not found." });
+                return Problems.NotFound($"Post {id} was not found.");
             }
             var comments = await db.Comments.AsNoTracking().Where(c => c.PostId == id).OrderBy(c => c.Id).ToListAsync(ct);
             return Results.Ok(comments.Select(c => c.ToDto()).ToList());

@@ -41,7 +41,7 @@ public static class TodosEndpoints
         group.MapGet("/{id:int}", async (int id, NovaDashDbContext db, CancellationToken ct) =>
         {
             var todo = await db.Todos.AsNoTracking().FirstOrDefaultAsync(t => t.Id == id, ct);
-            return todo is null ? Results.NotFound(new { message = $"Todo {id} was not found." }) : Results.Ok(todo.ToDto());
+            return todo is null ? Problems.NotFound($"Todo {id} was not found.") : Results.Ok(todo.ToDto());
         })
         .WithSummary("Get one todo")
         .Produces<TodoDto>()
