@@ -50,7 +50,7 @@ public static class ProductsEndpoints
 
             var (pageNumber, size) = Querying.Normalize(page, pageSize);
             var total = await query.CountAsync(ct);
-            var items = await query.Include(p => p.Reviews).Skip((pageNumber - 1) * size).Take(size).ToListAsync(ct);
+            var items = await query.Include(p => p.Reviews).Skip((int)Querying.Offset(pageNumber, size)).Take(size).ToListAsync(ct);
             return Results.Ok(new PagedResult<ProductDto>(
                 items.Select(p => p.ToDto()).ToList(), pageNumber, size, total, (int)Math.Ceiling(total / (double)size)));
         })

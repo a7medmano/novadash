@@ -36,7 +36,13 @@ builder.Services.AddSwaggerGen(options =>
     options.SupportNonNullableReferenceTypes();
 });
 
+builder.Services.AddProblemResponses();
+
 var app = builder.Build();
+
+// HEAD behaves like GET, control characters are refused, every failure leaves as a problem document.
+app.UseProblemResponses();
+app.UseRouting();
 
 app.UseCors();
 // The OpenAPI document lists every endpoint, schema and parameter, so production does
@@ -64,6 +70,14 @@ app.MapTodosEndpoints();
 app.MapProductsEndpoints();
 app.MapCartsEndpoints();
 app.MapStatsEndpoints();
+
+// Unknown routes answer with a problem document too.
+app.MapFallback((HttpContext ctx) => Results.Problem(
+    title: "Not found",
+    detail: $"No endpoint matches {ctx.Request.Method} {ctx.Request.Path}.",
+    statusCode: StatusCodes.Status404NotFound,
+    instance: ctx.Request.Path,
+    extensions: new Dictionary<string, object?> { ["traceId"] = ctx.TraceIdentifier }));
 
 await Database.BootstrapAsync(app.Services, app.Logger);
 
