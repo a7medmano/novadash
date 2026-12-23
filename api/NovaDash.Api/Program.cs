@@ -39,14 +39,21 @@ builder.Services.AddSwaggerGen(options =>
 var app = builder.Build();
 
 app.UseCors();
-app.UseSwagger();
-app.UseSwaggerUI(options =>
+// The OpenAPI document lists every endpoint, schema and parameter, so production does
+// not serve it: set ALLOW_SWAGGER=true (or run in Development) when you need it.
+var serveSwagger = app.Environment.IsDevelopment()
+    || string.Equals(Environment.GetEnvironmentVariable("ALLOW_SWAGGER"), "true", StringComparison.OrdinalIgnoreCase);
+if (serveSwagger)
 {
-    options.SwaggerEndpoint("/swagger/v1/swagger.json", "NovaDash API v1");
-    options.DocumentTitle = "NovaDash API";
-});
+    app.UseSwagger();
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint("/swagger/v1/swagger.json", "NovaDash API v1");
+        options.DocumentTitle = "NovaDash API";
+    });
+}
 
-app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
+app.MapGet("/", () => Results.Ok(new { name = "NovaDash API", status = "up" })).ExcludeFromDescription();
 app.MapGet("/api/health", () => Results.Ok(new { status = "ok", schema = Database.Schema }))
     .WithTags("Health")
     .WithSummary("Liveness probe");
