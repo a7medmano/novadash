@@ -40,6 +40,21 @@ builder.Services.AddProblemResponses();
 
 var app = builder.Build();
 
+// Response headers every browser should see on every answer. These APIs return JSON, so the content
+// policy can be strict; Swagger UI is exempt because it needs its own scripts.
+app.Use(async (ctx, next) =>
+{
+    var h = ctx.Response.Headers;
+    h["X-Content-Type-Options"] = "nosniff";
+    h["Referrer-Policy"] = "no-referrer";
+    h["X-Frame-Options"] = "DENY";
+    h["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains";
+    if (!ctx.Request.Path.StartsWithSegments("/swagger"))
+        h["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
+    await next();
+});
+
+
 // HEAD behaves like GET, control characters are refused, every failure leaves as a problem document.
 app.UseProblemResponses();
 app.UseRouting();
