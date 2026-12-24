@@ -36,9 +36,13 @@ builder.Services.AddSwaggerGen(options =>
     options.SupportNonNullableReferenceTypes();
 });
 
+builder.Services.AddSingleton<IStorageProbe>(_ => new NpgsqlStorageProbe(connectionString));
 builder.Services.AddProblemResponses();
 
 var app = builder.Build();
+
+// First: every request gets an id, and every answer says what it was.
+app.UseRequestId();
 
 // Response headers every browser should see on every answer. These APIs return JSON, so the content
 // policy can be strict; Swagger UI is exempt because it needs its own scripts.
@@ -75,9 +79,8 @@ if (serveSwagger)
 }
 
 app.MapGet("/", () => Results.Ok(new { name = "NovaDash API", status = "up" })).ExcludeFromDescription();
-app.MapGet("/api/health", () => Results.Ok(new { status = "ok", schema = Database.Schema }))
-    .WithTags("Health")
-    .WithSummary("Liveness probe");
+// /health and /api/health both ask the database, so a monitor sees a 503 when storage is gone.
+app.MapHealth(Database.Schema);
 
 app.MapUsersEndpoints();
 app.MapPostsEndpoints();
